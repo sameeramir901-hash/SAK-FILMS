@@ -1,0 +1,139 @@
+
+@model int
+
+@{
+    var statusCode = Model;
+
+    var heading = statusCode switch
+    {
+        400 => "That request needs another look.",
+        401 => "Access is required.",
+        403 => "This scene is restricted.",
+        404 => "This frame is missing.",
+        405 => "That action is not available.",
+        408 => "The moment took too long.",
+        429 => "A little too much activity.",
+        500 => "We hit an unexpected scene.",
+        502 => "The connection was interrupted.",
+        503 => "We're preparing the next scene.",
+        _ => "Something went off script."
+    };
+
+    var message = statusCode switch
+    {
+        400 => "The request could not be understood. Please check the address and try again.",
+        401 => "You may need to sign in or provide the required access.",
+        403 => "You don't have permission to access this page.",
+        404 => "The page you are looking for may have moved or no longer exists.",
+        405 => "The requested action is not supported on this page.",
+        408 => "The request took too long. Please try again.",
+        429 => "Too many requests were received. Please wait a moment and try again.",
+        500 => "Something unexpected happened on our side. Please return to the homepage and try again.",
+        502 => "The server received an unexpected response. Please try again shortly.",
+        503 => "The website may be temporarily unavailable. Please try again later.",
+        _ => "The page could not be displayed as requested. Please return to the homepage and continue exploring."
+    };
+
+    ViewData["Title"] = $"{statusCode} | SAK Films";
+    ViewData["Description"] = "The requested page could not be displayed on the SAK Films website.";
+}
+
+<section class="page-hero">
+
+    <div class="container">
+
+        <p class="eyebrow">
+            SAK FILMS · WEBSITE NOTICE
+        </p>
+
+        <p class="small-gold-label">
+            ERROR CODE @statusCode
+        </p>
+
+        <h1>
+            @heading
+        </h1>
+
+        <p>
+            @message
+        </p>
+
+        <div class="hero-actions">
+
+            <a class="btn btn-primary" href="/">
+                BACK TO HOME
+                <span>↗</span>
+            </a>
+
+            <a class="btn btn-outline-light" href="/portfolio">
+                EXPLORE PORTFOLIO
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="page-section">
+
+    <div class="container">
+
+        <div class="section-topline">
+            <span class="section-number">CONTINUE EXPLORING</span>
+            <span class="section-location">SAK FILMS · DUBAI, UAE</span>
+        </div>
+
+        <div class="content-grid">
+
+            <div>
+
+                <p class="eyebrow">
+                    THE CREATIVE JOURNEY CONTINUES
+                </p>
+
+                <h2 class="section-heading">
+                    There's more<br />
+                    <span>to discover.</span>
+                </h2>
+
+            </div>
+
+            <div>
+
+                <p>
+                    Explore our creative production services, discover
+                    selected projects or get in touch with SAK Films
+                    to discuss an idea.
+                </p>
+
+                <div class="error-page-links">
+
+                    <p>
+                        <a href="/services" class="text-link">
+                            EXPLORE OUR SERVICES ↗
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="/portfolio" class="text-link">
+                            VIEW OUR PORTFOLIO ↗
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="/contact" class="text-link">
+                            CONTACT SAK FILMS ↗
+                        </a>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

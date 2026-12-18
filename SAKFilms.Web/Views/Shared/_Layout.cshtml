@@ -1,0 +1,560 @@
+﻿
+@{
+    var title = ViewData["Title"] as string
+        ?? "SAK Films | Dubai Creative Production";
+
+    var description = ViewData["Description"] as string
+        ?? "SAK Films is a Dubai-based creative production company creating brand films, event films, social media content, real estate films and photography.";
+
+    var currentPath = Context.Request.Path.Value?.ToLowerInvariant() ?? "/";
+    var siteUrl = $"{Context.Request.Scheme}://{Context.Request.Host}";
+    var canonicalPath = currentPath == "/" ? "/" : currentPath.TrimEnd('/');
+    var canonicalUrl = $"{siteUrl}{canonicalPath}";
+    var socialImageUrl = $"{siteUrl}/images/portfolio/bentley-event-01.jpg";
+
+    var isServicesPage = currentPath.StartsWith("/services");
+
+    var isHomePage = currentPath == "/";
+    var isAboutPage = currentPath == "/about";
+    var isPortfolioPage = currentPath == "/portfolio";
+    var isShowreelPage = currentPath == "/showreel";
+    var isBrandsEventsPage = currentPath == "/brands-events";
+    var isYoutubePage = currentPath == "/youtube";
+    var isFounderPage = currentPath == "/founder";
+    var isContactPage = currentPath == "/contact";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@title</title>
+    <meta name="description" content="@description" />
+    <meta name="theme-color" content="#0b0b0b" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="SAK Films" />
+
+    <link rel="canonical" href="@canonicalUrl" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_AE" />
+    <meta property="og:site_name" content="SAK Films" />
+    <meta property="og:title" content="@title" />
+    <meta property="og:description" content="@description" />
+    <meta property="og:image" content="@socialImageUrl" />
+    <meta property="og:url" content="@canonicalUrl" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@title" />
+    <meta name="twitter:description" content="@description" />
+    <meta name="twitter:image" content="@socialImageUrl" />
+
+    @if (isHomePage)
+    {
+        <link rel="preload"
+              as="image"
+              href="/images/portfolio/bentley-event-01.jpg"
+              fetchpriority="high" />
+    }
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet" />
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@graph": [
+        {
+          "@@type": "ProfessionalService",
+          "name": "SAK Films",
+          "url": "@siteUrl",
+          "image": "@socialImageUrl",
+          "description": "@description",
+          "founder": {
+            "@@type": "Person",
+            "name": "Sami Asim Khan"
+          },
+          "address": {
+            "@@type": "PostalAddress",
+            "addressLocality": "Dubai",
+            "addressCountry": "AE"
+          },
+          "areaServed": {
+            "@@type": "City",
+            "name": "Dubai"
+          },
+          "sameAs": [
+            "https://www.instagram.com/sakfilms.dubai/",
+            "https://www.youtube.com/SamiAsim",
+            "https://www.facebook.com/samiasim101"
+          ],
+          "knowsAbout": [
+            "Film production",
+            "Event videography",
+            "Brand films",
+            "Real estate films",
+            "Photography",
+            "Social media video production"
+          ]
+        },
+        {
+          "@@type": "WebSite",
+          "name": "SAK Films",
+          "url": "@siteUrl",
+          "inLanguage": "en-AE"
+        }
+      ]
+    }
+    </script>
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+
+<body>
+    <a class="skip-link" href="#mainContent">Skip to content</a>
+
+    <!-- HEADER -->
+    <header class="site-header" id="siteHeader">
+        <div class="nav-container">
+
+            <a href="/"
+               class="brand-logo"
+               aria-label="SAK Films Home">
+
+                <span class="brand-copy">
+                    <strong>SAK FILMS</strong>
+                    <small>VISUAL STORIES · DUBAI</small>
+                </span>
+            </a>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="mainNav">
+
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="main-nav"
+                 id="mainNav"
+                 aria-label="Main navigation">
+
+                <a href="/"
+                   class="nav-link @(isHomePage ? "active" : "")"
+                   aria-current="@(isHomePage ? "page" : null)">
+                    Home
+                </a>
+
+                <a href="/about"
+                   class="nav-link @(isAboutPage ? "active" : "")"
+                   aria-current="@(isAboutPage ? "page" : null)">
+                    About
+                </a>
+
+                <div class="nav-dropdown @(isServicesPage ? "active" : "")">
+
+                    <div class="nav-dropdown-heading">
+                        <a href="/services"
+                           class="nav-link services-main-link @(currentPath == "/services" ? "active" : "")">
+                            Services
+                        </a>
+
+                        <button type="button"
+                                class="nav-dropdown-trigger"
+                                id="servicesToggle"
+                                aria-label="Toggle services submenu"
+                                aria-expanded="false"
+                                aria-controls="servicesMenu">
+                            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <div class="nav-dropdown-menu" id="servicesMenu">
+
+                        <a href="/services"
+                           class="@(currentPath == "/services" ? "active" : "")">
+                            All Services
+                        </a>
+
+                        <a href="/services/brand-films"
+                           class="@(currentPath == "/services/brand-films" ? "active" : "")">
+                            Brand Films
+                        </a>
+
+                        <a href="/services/event-videography"
+                           class="@(currentPath == "/services/event-videography" ? "active" : "")">
+                            Event Videography
+                        </a>
+
+                        <a href="/services/social-media-reels"
+                           class="@(currentPath == "/services/social-media-reels" ? "active" : "")">
+                            Social Media Reels
+                        </a>
+
+                        <a href="/services/real-estate-films"
+                           class="@(currentPath == "/services/real-estate-films" ? "active" : "")">
+                            Real Estate Films
+                        </a>
+
+                        <a href="/services/photography"
+                           class="@(currentPath == "/services/photography" ? "active" : "")">
+                            Photography
+                        </a>
+                    </div>
+                </div>
+
+                <a href="/portfolio"
+                   class="nav-link @(isPortfolioPage ? "active" : "")">
+                    Portfolio
+                </a>
+
+                <a href="/showreel"
+                   class="nav-link @(isShowreelPage ? "active" : "")">
+                    Showreel
+                </a>
+
+                <a href="/brands-events"
+                   class="nav-link @(isBrandsEventsPage ? "active" : "")">
+                    Brands & Events
+                </a>
+
+                <a href="/youtube"
+                   class="nav-link @(isYoutubePage ? "active" : "")">
+                    YouTube
+                </a>
+
+                <a href="/founder"
+                   class="nav-link @(isFounderPage ? "active" : "")">
+                    Founder
+                </a>
+
+                <a href="/contact"
+                   class="nav-contact @(isContactPage ? "active" : "")">
+                    Let's Talk
+                    <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                </a>
+
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="mainContent">
+        @RenderBody()
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <div class="container footer-top">
+
+            <div class="footer-brand-column">
+
+                <a href="/" class="footer-brand">
+                    <span class="footer-brand-mark">SAK</span>
+
+                    <span class="footer-brand-copy">
+                        <strong>SAK FILMS</strong>
+                        <small>VISUAL STORIES · DUBAI</small>
+                    </span>
+                </a>
+
+                <p>
+                    We create cinematic visual stories for brands,
+                    businesses, events and spaces.
+                </p>
+
+                <span class="footer-location">
+                    <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                    Dubai, United Arab Emirates
+                </span>
+            </div>
+
+            <div class="footer-links">
+                <h3>Explore</h3>
+
+                <a href="/about">About Us</a>
+                <a href="/founder">Founder</a>
+                <a href="/portfolio">Portfolio</a>
+                <a href="/showreel">Showreel</a>
+                <a href="/brands-events">Brands & Events</a>
+                <a href="/youtube">YouTube</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Our Services</h3>
+
+                <a href="/services">All Services</a>
+                <a href="/services/brand-films">Brand Films</a>
+                <a href="/services/event-videography">Event Videography</a>
+                <a href="/services/social-media-reels">Social Media Reels</a>
+                <a href="/services/real-estate-films">Real Estate Films</a>
+                <a href="/services/photography">Photography</a>
+            </div>
+
+            <div class="footer-links footer-contact">
+
+                <h3>Get in Touch</h3>
+
+                <p>
+                    Have a project in mind? Let's create something meaningful.
+                </p>
+
+                <a href="/contact" class="footer-cta">
+                    Start a Conversation
+                    <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                </a>
+
+                <div class="footer-social">
+
+                    <a href="https://www.instagram.com/sakfilms.dubai/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="SAK Films on Instagram">
+                        <i class="bi bi-instagram" aria-hidden="true"></i>
+                    </a>
+
+                    <a href="https://www.youtube.com/SamiAsim"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="SAK Films on YouTube">
+                        <i class="bi bi-youtube" aria-hidden="true"></i>
+                    </a>
+
+                    <a href="https://www.facebook.com/samiasim101"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="SAK Films on Facebook">
+                        <i class="bi bi-facebook" aria-hidden="true"></i>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+
+                <p>
+                    © @DateTime.Now.Year SAK Films. All rights reserved.
+                </p>
+
+                <div class="footer-legal">
+                    <a href="/privacy">Privacy Policy</a>
+                    <a href="/terms">Terms & Conditions</a>
+                    <a href="/cookies">Cookie Policy</a>
+
+                    <button type="button"
+                            class="footer-cookie-settings"
+                            id="footerCookieSettings">
+                        Cookie Settings
+                    </button>
+                </div>
+
+                <span>Crafted with purpose in Dubai.</span>
+            </div>
+        </div>
+
+    </footer>
+
+    <!-- COOKIE CONSENT -->
+    <section class="cookie-consent"
+             id="cookieConsent"
+             aria-label="Cookie consent"
+             aria-live="polite"
+             hidden>
+
+        <div class="cookie-consent-inner">
+
+            <div class="cookie-consent-copy">
+
+                <span class="cookie-consent-eyebrow">
+                    SAK FILMS · YOUR PRIVACY
+                </span>
+
+                <h2>
+                    We value your <span>privacy.</span>
+                </h2>
+
+                <p>
+                    Essential cookies help this website work. With your permission,
+                    optional analytics and marketing cookies may help us understand
+                    website use and improve our services. Read our
+                    <a href="/cookies">Cookie Policy</a>.
+                </p>
+
+            </div>
+
+            <div class="cookie-consent-actions">
+
+                <button type="button"
+                        class="cookie-btn cookie-btn-accept"
+                        id="acceptAllCookies">
+                    Accept All Cookies
+                </button>
+
+                <button type="button"
+                        class="cookie-btn cookie-btn-reject"
+                        id="rejectAllCookies">
+                    Reject All
+                </button>
+
+                <button type="button"
+                        class="cookie-btn cookie-btn-settings"
+                        id="openCookieSettings">
+                    Cookie Settings
+                </button>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- COOKIE SETTINGS -->
+    <div class="cookie-settings-overlay"
+         id="cookieSettingsOverlay"
+         hidden>
+
+        <section class="cookie-settings-dialog"
+                 id="cookieSettingsDialog"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="cookieSettingsTitle"
+                 aria-describedby="cookieSettingsDescription"
+                 tabindex="-1">
+
+            <div class="cookie-settings-header">
+
+                <div>
+                    <span class="cookie-consent-eyebrow">
+                        SAK FILMS · PRIVACY CENTRE
+                    </span>
+
+                    <h2 id="cookieSettingsTitle">
+                        Cookie <span>Preferences.</span>
+                    </h2>
+                </div>
+
+                <button type="button"
+                        class="cookie-settings-close"
+                        id="closeCookieSettings"
+                        aria-label="Close cookie settings">
+                    &times;
+                </button>
+            </div>
+
+            <p id="cookieSettingsDescription"
+               class="cookie-settings-description">
+                Choose which optional cookies you allow. Essential cookies
+                are always enabled because they help the website function.
+            </p>
+
+            <div class="cookie-category">
+
+                <div class="cookie-category-copy">
+                    <h3>Essential Cookies</h3>
+                    <p>
+                        Required for core website functions and remembering
+                        your privacy choice.
+                    </p>
+                </div>
+
+                <span class="cookie-always-active">
+                    Always Active
+                </span>
+
+                <label class="cookie-switch cookie-essential-switch">
+                    <input type="checkbox"
+                           checked
+                           disabled
+                           aria-label="Essential cookies are always enabled" />
+                    <span class="cookie-switch-slider"></span>
+                </label>
+            </div>
+
+            <div class="cookie-category">
+
+                <div class="cookie-category-copy">
+                    <h3>Analytics Cookies</h3>
+                    <p>
+                        Help us understand how visitors use the website
+                        and improve its performance.
+                    </p>
+                </div>
+
+                <label class="cookie-switch">
+                    <input type="checkbox" id="analyticsCookies" />
+                    <span class="cookie-switch-slider"></span>
+                    <span class="visually-hidden">
+                        Allow analytics cookies
+                    </span>
+                </label>
+            </div>
+
+            <div class="cookie-category">
+
+                <div class="cookie-category-copy">
+                    <h3>Marketing Cookies</h3>
+                    <p>
+                        May support relevant promotional content
+                        and campaign measurement.
+                    </p>
+                </div>
+
+                <label class="cookie-switch">
+                    <input type="checkbox" id="marketingCookies" />
+                    <span class="cookie-switch-slider"></span>
+                    <span class="visually-hidden">
+                        Allow marketing cookies
+                    </span>
+                </label>
+            </div>
+
+            <div class="cookie-settings-actions">
+
+                <button type="button"
+                        class="cookie-btn cookie-btn-accept"
+                        id="saveCookieSettings">
+                    Save My Preferences
+                </button>
+
+                <button type="button"
+                        class="cookie-btn cookie-btn-reject"
+                        id="rejectOptionalCookies">
+                    Reject Optional Cookies
+                </button>
+
+            </div>
+
+            <p class="cookie-settings-footnote">
+                You can change your choice at any time using Cookie Settings
+                in the website footer.
+            </p>
+
+        </section>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="~/js/site.js"
+            asp-append-version="true"
+            defer></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

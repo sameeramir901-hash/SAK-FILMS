@@ -1,0 +1,406 @@
+
+@{
+    ViewData["Title"] = "SAK Films on YouTube | Sami Asim";
+    ViewData["Description"] = "Explore the YouTube presence and video content of Sami Asim and SAK Films.";
+}
+
+@section Styles {
+    <style>
+        .youtube-page {
+            background: #080808;
+            color: #f5f1e9;
+            overflow: hidden;
+        }
+
+        .youtube-page .yt-hero {
+            position: relative;
+            min-height: 540px;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            padding: 110px 20px;
+            background:
+                radial-gradient(ellipse at 50% 20%, rgba(190, 145, 65, .17), transparent 55%),
+                linear-gradient(135deg, #111 0%, #080808 65%, #15110b 100%);
+            border-bottom: 1px solid rgba(205, 164, 91, .2);
+        }
+
+        .youtube-page .yt-hero-content {
+            max-width: 850px;
+            margin: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .youtube-page .yt-eyebrow {
+            color: #c9a15b;
+            letter-spacing: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .youtube-page .yt-hero h1 {
+            font-size: clamp(42px, 7vw, 78px);
+            line-height: 1.08;
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin: 0 0 24px;
+        }
+
+        .youtube-page .yt-hero h1 span {
+            color: #c9a15b;
+        }
+
+        .youtube-page .yt-hero p {
+            max-width: 650px;
+            margin: 0 auto 32px;
+            color: #bcb8af;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .youtube-page .yt-main-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 16px 30px;
+            background: #c9a15b;
+            color: #080808;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            border: 1px solid #c9a15b;
+            transition: .3s ease;
+        }
+
+        .youtube-page .yt-main-btn:hover {
+            background: transparent;
+            color: #d8b779;
+            transform: translateY(-4px);
+        }
+
+        .youtube-page .yt-play-icon {
+            width: 25px;
+            height: 25px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #111;
+            color: #fff;
+            border-radius: 50%;
+            font-size: 11px;
+        }
+
+        .youtube-page .yt-stats {
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+            margin-top: -1px;
+        }
+
+        .youtube-page .yt-stats-inner {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: #111;
+            border: 1px solid rgba(201, 161, 91, .28);
+            box-shadow: 0 18px 55px rgba(0, 0, 0, .35);
+        }
+
+        .youtube-page .yt-stat {
+            padding: 32px 15px;
+            text-align: center;
+        }
+
+        .youtube-page .yt-stat + .yt-stat {
+            border-left: 1px solid rgba(201, 161, 91, .2);
+        }
+
+        .youtube-page .yt-stat strong {
+            display: block;
+            color: #d5ad6b;
+            font-size: 35px;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        .youtube-page .yt-stat span {
+            color: #aaa49a;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .youtube-page .yt-section {
+            padding: 100px 20px;
+        }
+
+        .youtube-page .yt-content-grid {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 75px;
+            align-items: center;
+        }
+
+        .youtube-page .yt-section-label {
+            color: #c9a15b;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 18px;
+        }
+
+        .youtube-page .yt-section h2 {
+            color: #f5f1e9;
+            font-size: clamp(32px, 4vw, 48px);
+            line-height: 1.2;
+            margin: 0;
+            font-weight: 750;
+        }
+
+        .youtube-page .yt-section h2 span {
+            color: #c9a15b;
+        }
+
+        .youtube-page .yt-description p {
+            color: #aaa69e;
+            font-size: 15px;
+            line-height: 1.9;
+            margin: 0 0 18px;
+        }
+
+        .youtube-page .yt-feature-card {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 45px;
+            display: grid;
+            grid-template-columns: 75px 1fr;
+            gap: 25px;
+            align-items: center;
+            background: linear-gradient(120deg, #17140f, #101010);
+            border: 1px solid rgba(201, 161, 91, .23);
+        }
+
+        .youtube-page .yt-feature-icon {
+            width: 68px;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(201, 161, 91, .12);
+            border: 1px solid rgba(201, 161, 91, .35);
+            color: #d7b474;
+            font-size: 28px;
+        }
+
+        .youtube-page .yt-feature-card h3 {
+            color: #f3eee5;
+            font-size: 21px;
+            margin: 0 0 9px;
+        }
+
+        .youtube-page .yt-feature-card p {
+            color: #aaa69e;
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .youtube-page .yt-cta {
+            text-align: center;
+            padding: 100px 20px;
+            background:
+                radial-gradient(ellipse at center, rgba(201, 161, 91, .13), transparent 65%),
+                #0d0d0d;
+            border-top: 1px solid rgba(201, 161, 91, .18);
+        }
+
+        .youtube-page .yt-cta h2 {
+            color: #f5f1e9;
+            font-size: clamp(32px, 5vw, 52px);
+            margin: 0 0 18px;
+        }
+
+        .youtube-page .yt-cta h2 span {
+            color: #c9a15b;
+        }
+
+        .youtube-page .yt-cta p {
+            color: #aaa69e;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            line-height: 1.8;
+        }
+
+        @@media (max-width: 768px) {
+            .youtube-page .yt-hero {
+                min-height: 470px;
+                padding: 85px 20px;
+            }
+
+            .youtube-page .yt-hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .youtube-page .yt-stats-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .youtube-page .yt-stat {
+                padding: 22px 15px;
+            }
+
+            .youtube-page .yt-stat + .yt-stat {
+                border-left: 0;
+                border-top: 1px solid rgba(201, 161, 91, .2);
+            }
+
+            .youtube-page .yt-content-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .youtube-page .yt-section {
+                padding: 70px 20px;
+            }
+
+            .youtube-page .yt-feature-card {
+                grid-template-columns: 1fr;
+                padding: 28px;
+            }
+
+            .youtube-page .yt-cta {
+                padding: 75px 20px;
+            }
+        }
+    </style>
+}
+
+<div class="youtube-page">
+
+    <!-- HERO -->
+    <section class="yt-hero">
+        <div class="yt-hero-content">
+            <div class="yt-eyebrow">WATCH • DISCOVER • CONNECT</div>
+
+            <h1>
+                Stories beyond <span>the frame.</span>
+            </h1>
+
+            <p>
+                Step into the creative world of Sami Asim.
+                Discover visual storytelling, cinematic creativity
+                and content from SAK Films.
+            </p>
+
+            <a class="yt-main-btn"
+               href="https://www.youtube.com/SamiAsim"
+               target="_blank"
+               rel="noopener noreferrer">
+                <span class="yt-play-icon">▶</span>
+                EXPLORE YOUTUBE CHANNEL
+            </a>
+        </div>
+    </section>
+
+    <!-- CHANNEL STATS -->
+    <section class="yt-stats">
+        <div class="yt-stats-inner">
+
+            <div class="yt-stat">
+                <strong>42+</strong>
+                <span>Subscribers</span>
+            </div>
+
+            <div class="yt-stat">
+                <strong>SAK</strong>
+                <span>Films & Creativity</span>
+            </div>
+
+            <div class="yt-stat">
+                <strong>01</strong>
+                <span>Creative Vision</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ABOUT YOUTUBE -->
+    <section class="yt-section">
+        <div class="yt-content-grid">
+
+            <div>
+                <div class="yt-section-label">THE YOUTUBE EXPERIENCE</div>
+                <h2>
+                    Continue <span>the story.</span>
+                </h2>
+            </div>
+
+            <div class="yt-description">
+                <p>
+                    Discover video content and creative storytelling
+                    through the official Sami Asim YouTube channel.
+                </p>
+
+                <p>
+                    From creative ideas to visual experiences,
+                    explore content that reflects the vision
+                    and creative direction of SAK Films.
+                </p>
+
+                <p>
+                    Visit the channel to explore the latest available
+                    videos and updates.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FEATURE -->
+    <section class="yt-section" style="padding-top: 0;">
+        <div class="yt-feature-card">
+
+            <div class="yt-feature-icon">▶</div>
+
+            <div>
+                <h3>One Channel. Endless Creativity.</h3>
+                <p>
+                    Follow Sami Asim and explore the creative journey
+                    of SAK Films. Stay connected with new videos,
+                    updates and visual storytelling.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="yt-cta">
+        <div class="yt-section-label">STAY CONNECTED</div>
+
+        <h2>
+            Be part of <span>the journey.</span>
+        </h2>
+
+        <p>
+            Visit the official YouTube channel, discover the content
+            and become part of the growing SAK Films community.
+        </p>
+
+        <a class="yt-main-btn"
+           href="https://www.youtube.com/SamiAsim"
+           target="_blank"
+           rel="noopener noreferrer">
+            <span class="yt-play-icon">▶</span>
+            VISIT YOUTUBE CHANNEL ↗
+        </a>
+    </section>
+
+</div>

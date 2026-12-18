@@ -1,0 +1,294 @@
+@model SAKFilms.Web.Models.PortfolioViewModel
+
+@{
+    ViewData["Title"] = "Film Production Portfolio in Dubai | SAK Films";
+
+    ViewData["Description"] =
+        "Explore cinematic brand films, automotive productions, restaurant commercials and creative video productions by SAK Films in Dubai, UAE.";
+
+    var projects = Model?.Projects?.ToList()
+        ?? new List<SAKFilms.Web.Models.PortfolioProject>();
+
+    // Fallback: Load directly from the central catalogue
+    // if the ViewModel does not contain any projects.
+    if (projects.Count == 0)
+    {
+        projects = SAKFilms.Web.Models.PortfolioCatalog
+            .GetAll()
+            .ToList();
+    }
+}
+
+<!-- PORTFOLIO HERO -->
+<section class="page-hero portfolio-hero">
+    <div class="container">
+
+        <p class="eyebrow">THE CREATIVE ARCHIVE</p>
+
+        <h1>
+            Creativity in<br />
+            <span>motion.</span>
+        </h1>
+
+        <p>
+            Real projects. Distinctive visuals. Stories captured
+            through the SAK Films lens.
+        </p>
+
+        <a href="#selected-projects" class="btn btn-primary">
+            EXPLORE OUR WORK
+            <span>↘</span>
+        </a>
+
+    </div>
+</section>
+
+
+<!-- PORTFOLIO INTRO -->
+<section class="page-section portfolio-page">
+    <div class="container">
+
+        <div class="section-topline">
+            <span class="section-number">01 / SELECTED WORK</span>
+            <span class="section-location">SAK FILMS · DUBAI, UAE</span>
+        </div>
+
+        <div class="content-grid">
+
+            <div>
+                <p class="eyebrow">VISUAL STORYTELLING</p>
+
+                <h2 class="section-heading">
+                    Every project<br />
+                    <span>has a story.</span>
+                </h2>
+            </div>
+
+            <div>
+                <p class="section-intro">
+                    From luxury interiors and automotive visuals
+                    to restaurant commercials, event films and
+                    brand productions, every project is an
+                    opportunity to create something memorable.
+                </p>
+
+                <p>
+                    Explore selected productions from the
+                    SAK Films creative archive.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- PROJECT COLLECTION -->
+<section class="page-section portfolio-page"
+         id="selected-projects">
+
+    <div class="container">
+
+        <div class="section-topline">
+            <span class="section-number">02 / PROJECT COLLECTION</span>
+            <span class="section-location">THE FILMS</span>
+        </div>
+
+        <p class="eyebrow">OUR CREATIVE WORK</p>
+
+        <h2 class="section-heading">
+            Selected <span>projects.</span>
+        </h2>
+
+
+        <!-- VIDEO PROJECTS -->
+        @if (projects.Count == 0)
+        {
+            <div class="portfolio-empty-state">
+
+                <p class="section-intro">
+                    New projects are being prepared for publication.
+                    Please check back soon.
+                </p>
+
+                <a href="/contact" class="btn btn-primary">
+                    DISCUSS A PROJECT
+                    <span>↗</span>
+                </a>
+
+            </div>
+        }
+        else
+        {
+            <div class="video-gallery"
+                 id="portfolioGallery">
+
+                @foreach (var project in projects)
+                {
+                    <article class="video-card video-card-featured"
+                             data-category="@project.Category"
+                             data-title="@project.Title"
+                             data-description="@project.Description">
+
+                        <div class="video-frame">
+
+                            @if (!string.IsNullOrWhiteSpace(project.PosterUrl))
+                            {
+                                <video controls
+                                       playsinline
+                                       preload="auto"
+                                       poster="@project.PosterUrl"
+                                       aria-label="Video: @project.Title">
+
+                                    <source src="@project.VideoUrl"
+                                            type="video/mp4" />
+
+                                    Your browser does not support HTML video.
+
+                                </video>
+                            }
+                            else
+                            {
+                                <video controls
+                                       playsinline
+                                       preload="auto"
+                                       aria-label="Video: @project.Title">
+
+                                    <source src="@project.VideoUrl"
+                                            type="video/mp4" />
+
+                                    Your browser does not support HTML video.
+
+                                </video>
+                            }
+
+                            <span class="video-card-label">
+                                SAK FILMS · ORIGINAL PRODUCTION
+                            </span>
+
+                        </div>
+
+
+                        <div class="video-card-info">
+
+                            <div class="video-card-meta">
+
+                                <p class="eyebrow">
+                                    @project.Category
+                                </p>
+
+                                <span>SELECTED WORK</span>
+
+                            </div>
+
+                            <h3>
+                                @project.Title
+                            </h3>
+
+                            <p>
+                                @project.Description
+                            </p>
+
+                        </div>
+
+
+                        @if (project.GalleryImages != null &&
+                             project.GalleryImages.Count > 0)
+                        {
+                            <div class="project-image-gallery"
+                                 aria-label="Project production stills">
+
+                                @foreach (var imageUrl in project.GalleryImages)
+                                {
+                                    <figure>
+
+                                        <img src="@imageUrl"
+                                             alt="@project.Title production still"
+                                             loading="lazy"
+                                             asp-append-version="true" />
+
+                                    </figure>
+                                }
+
+                            </div>
+                        }
+
+                    </article>
+                }
+
+            </div>
+        }
+
+
+        <div class="portfolio-management-note">
+
+            <p class="small-note">
+                Only projects and production footage authorised
+                for publication are displayed in this portfolio.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- PORTFOLIO CTA -->
+<section class="page-cta">
+    <div class="container">
+
+        <p class="eyebrow">
+            YOUR PROJECT COULD BE THE NEXT STORY
+        </p>
+
+        <h2>
+            Let's create your<br />
+            <span>next film.</span>
+        </h2>
+
+        <p>
+            Have a production idea? Tell us about it and let's
+            discuss the creative possibilities.
+        </p>
+
+        <a class="btn btn-primary" href="/contact">
+            WORK WITH SAK FILMS
+            <span>↗</span>
+        </a>
+
+    </div>
+</section>
+
+
+@section Scripts {
+
+    <script>
+        (() => {
+
+            const gallery =
+                document.getElementById("portfolioGallery");
+
+            if (!gallery) return;
+
+
+            // PAUSE OTHER VIDEOS WHEN A NEW VIDEO STARTS
+            gallery.querySelectorAll("video").forEach(video => {
+
+                video.addEventListener("play", () => {
+
+                    gallery.querySelectorAll("video").forEach(other => {
+
+                        if (other !== video) {
+                            other.pause();
+                        }
+
+                    });
+
+                });
+
+            });
+
+        })();
+    </script>
+}

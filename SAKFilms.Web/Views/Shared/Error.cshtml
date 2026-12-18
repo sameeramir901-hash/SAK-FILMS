@@ -1,0 +1,35 @@
+﻿@model SAKFilms.Web.Models.ErrorViewModel
+
+@{
+    ViewData["Title"] = "Error";
+}
+
+<section class="page-section error-page">
+    <div class="container">
+        <p class="eyebrow">SAK FILMS · SYSTEM MESSAGE</p>
+
+        <h1 class="text-danger">An error occurred.</h1>
+
+        <h2>
+            An error occurred while processing your request.
+        </h2>
+
+        @if (Model?.ShowRequestId == true)
+        {
+            <p>
+                <strong>Request ID:</strong>
+                <code>@Model.RequestId</code>
+            </p>
+        }
+
+        <p>
+            Please try again later. If the problem continues,
+            contact SAK Films.
+        </p>
+
+        <a href="/" class="btn btn-primary">
+            Return to Homepage
+            <i class="bi bi-arrow-right"></i>
+        </a>
+    </div>
+</section>

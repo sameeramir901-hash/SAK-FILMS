@@ -1,0 +1,28 @@
+# Build files
+bin/
+obj/
+.vs/
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+
+# Visual Studio / VS Code
+.vscode/
+*.user
+*.suo
+
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+appsettings.*.json
+
+# Logs and temporary files
+*.log
+*.tmp
+**/bin/
+**/obj/
+
+# Publish output
+publish/
+artifacts/

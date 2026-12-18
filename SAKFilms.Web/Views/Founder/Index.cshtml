@@ -1,0 +1,1422 @@
+
+@{
+    ViewData["Title"] = "Sami Asim Khan | Founder & CEO of SAK Films Dubai";
+    ViewData["Description"] = "Discover Sami Asim Khan, Founder and CEO of SAK Films, a Dubai-based creative production brand established in 2016. Explore his vision, creative philosophy and approach to visual storytelling.";
+}
+
+@section Styles {
+<link rel="preload"
+      as="image"
+      href="~/images/sami.png"
+      asp-append-version="true"
+      fetchpriority="high" />
+
+<style>
+/* =========================================================
+   SAK FILMS — FOUNDER PAGE
+   Scoped styling: Founder page only
+   ========================================================= */
+
+.founder-page {
+    --founder-gold: #c9a96e;
+    --founder-gold-light: #e3c58c;
+    --founder-dark: #0b0b0b;
+    --founder-card: #111111;
+    --founder-border: rgba(201, 169, 110, .23);
+    --founder-muted: #a7a7a7;
+    --founder-white: #f5f2ec;
+    background: var(--founder-dark);
+    color: var(--founder-white);
+    overflow: hidden;
+}
+
+.founder-page *,
+.founder-page *::before,
+.founder-page *::after {
+    box-sizing: border-box;
+}
+
+.founder-page .container {
+    width: min(1180px, calc(100% - 48px));
+    margin-inline: auto;
+}
+
+.founder-page .page-section {
+    padding-block: 105px;
+}
+
+.founder-page .eyebrow {
+    color: var(--founder-gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    line-height: 1.7;
+    text-transform: uppercase;
+    margin: 0 0 20px;
+}
+
+.founder-page .section-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 18px;
+    margin-bottom: 55px;
+    border-bottom: 1px solid var(--founder-border);
+}
+
+.founder-page .section-number,
+.founder-page .section-location {
+    color: var(--founder-muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.founder-page .section-location {
+    text-align: right;
+}
+
+.founder-page .section-heading {
+    color: var(--founder-white);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(40px, 5vw, 66px);
+    font-weight: 500;
+    line-height: 1.08;
+    margin: 0;
+}
+
+.founder-page .section-heading span {
+    display: block;
+    color: var(--founder-gold);
+    font-style: italic;
+}
+
+/* =========================================================
+   01 — FOUNDER HERO
+   ========================================================= */
+
+.founder-page .founder-hero {
+    min-height: 690px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    isolation: isolate;
+    background:
+        linear-gradient(90deg, rgba(5,5,5,.97) 0%, rgba(5,5,5,.87) 48%, rgba(5,5,5,.45) 100%),
+        url("/images/sami.png") center 30% / cover no-repeat,
+        #090909;
+}
+
+.founder-page .founder-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 78% 45%, rgba(201,169,110,.12), transparent 35%),
+        linear-gradient(0deg, rgba(5,5,5,.85), transparent 40%);
+}
+
+.founder-page .founder-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, #080808 0%, rgba(8,8,8,.75) 55%, rgba(8,8,8,.15) 100%);
+}
+
+.founder-page .founder-hero-content {
+    position: relative;
+    z-index: 1;
+    padding-top: 95px;
+    padding-bottom: 85px;
+}
+
+.founder-page .founder-hero h1 {
+    max-width: 780px;
+    color: #fff;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(58px, 8vw, 100px);
+    font-weight: 500;
+    line-height: .98;
+    letter-spacing: -2px;
+    margin: 0 0 28px;
+}
+
+.founder-page .founder-hero h1 span {
+    display: block;
+    color: var(--founder-gold);
+    font-style: italic;
+}
+
+.founder-page .founder-hero-description {
+    max-width: 570px;
+    color: #c2c2c2;
+    font-size: 15px;
+    line-height: 1.95;
+    margin: 0;
+}
+
+.founder-page .founder-hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin-top: 38px;
+}
+
+.founder-page .founder-hero .btn,
+.founder-page .founder-content .btn,
+.founder-page .founder-cta-actions .btn {
+    min-height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 14px 23px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+}
+
+.founder-page .founder-hero .btn span,
+.founder-page .founder-content .btn span,
+.founder-page .founder-cta-actions .btn span {
+    font-size: 17px;
+}
+
+.founder-page .founder-text-link {
+    color: #eee;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+    transition: color .25s ease;
+}
+
+.founder-page .founder-text-link:hover {
+    color: var(--founder-gold-light);
+}
+
+.founder-page .founder-hero-bottom {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: -45px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,.18);
+    color: #aaa;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+/* =========================================================
+   02 — FOUNDER PROFILE
+   ========================================================= */
+
+.founder-page .founder-grid {
+    display: grid;
+    grid-template-columns: minmax(280px, .85fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: 85px;
+}
+
+.founder-page .founder-visual {
+    min-height: 620px;
+    position: relative;
+}
+
+.founder-page .founder-visual-inner {
+    position: relative;
+    height: 590px;
+    overflow: hidden;
+    background: #151515;
+    border: 1px solid var(--founder-border);
+}
+
+.founder-page .founder-visual-inner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(0deg, rgba(0,0,0,.32), transparent 45%);
+}
+
+.founder-page .founder-visual-inner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform .7s ease;
+}
+
+.founder-page .founder-visual-inner:hover img {
+    transform: scale(1.035);
+}
+
+.founder-page .founder-visual-caption {
+    margin: 17px 0 0;
+    color: var(--founder-gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.founder-page .founder-content h2 {
+    color: #fff;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(46px, 5vw, 65px);
+    font-weight: 500;
+    line-height: 1.05;
+    margin: 0;
+}
+
+.founder-page .founder-content h2 span {
+    color: var(--founder-gold);
+}
+
+.founder-page .founder-role {
+    color: var(--founder-gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin: 17px 0 25px;
+}
+
+.founder-page .gold-divider {
+    width: 65px;
+    height: 2px;
+    background: var(--founder-gold);
+    margin-bottom: 28px;
+}
+
+.founder-page .founder-description {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.95;
+    margin: 0 0 18px;
+}
+
+.founder-page .founder-content .btn {
+    margin-top: 18px;
+}
+
+/* =========================================================
+   03 — FOUNDER JOURNEY
+   ========================================================= */
+
+.founder-page .founder-story-section {
+    background: #101010;
+    border-top: 1px solid rgba(255,255,255,.035);
+    border-bottom: 1px solid rgba(255,255,255,.035);
+}
+
+.founder-page .founder-story-grid {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 100px;
+    align-items: start;
+}
+
+.founder-page .founder-story-heading {
+    position: sticky;
+    top: 120px;
+}
+
+.founder-page .founder-story-copy p,
+.founder-page .founder-vision-section .content-grid > div:last-child p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 2;
+    margin: 0 0 24px;
+}
+
+.founder-page .founder-story-copy p:last-child,
+.founder-page .founder-vision-section .content-grid > div:last-child p:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================================================
+   04 — THE VISION
+   ========================================================= */
+
+.founder-page .founder-vision-section {
+    position: relative;
+}
+
+.founder-page .founder-vision-section::after {
+    content: "SAK";
+    position: absolute;
+    right: -25px;
+    bottom: 5px;
+    color: rgba(255,255,255,.018);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(150px, 25vw, 350px);
+    font-weight: 700;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.founder-page .founder-vision-section .content-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: start;
+}
+
+/* =========================================================
+   05 — CREATIVE PHILOSOPHY
+   ========================================================= */
+
+.founder-page .founder-philosophy-section {
+    background: #101010;
+}
+
+.founder-page .founder-philosophy-intro {
+    max-width: 760px;
+    margin-bottom: 55px;
+}
+
+.founder-page .founder-philosophy-intro h2 {
+    color: #fff;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(42px, 5vw, 68px);
+    font-weight: 500;
+    line-height: 1.08;
+    margin: 0 0 20px;
+}
+
+.founder-page .founder-philosophy-intro h2 span {
+    display: block;
+    color: var(--founder-gold);
+    font-style: italic;
+}
+
+.founder-page .founder-philosophy-intro > p:last-child {
+    max-width: 650px;
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.founder-page .founder-values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.founder-page .founder-value-card {
+    min-height: 255px;
+    position: relative;
+    padding: 30px 25px;
+    background: linear-gradient(145deg, #171717, #101010);
+    border: 1px solid rgba(255,255,255,.08);
+    transition: border-color .3s ease, transform .3s ease, background .3s ease;
+}
+
+.founder-page .founder-value-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--founder-border);
+    background: #191714;
+}
+
+.founder-page .founder-value-number {
+    display: inline-block;
+    color: var(--founder-gold);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 30px;
+    line-height: 1;
+    margin-bottom: 35px;
+}
+
+.founder-page .founder-value-card h3 {
+    color: #f2f0eb;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0 0 13px;
+}
+
+.founder-page .founder-value-card p {
+    color: #999;
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* =========================================================
+   06 — AREAS OF WORK
+   ========================================================= */
+
+.founder-page .founder-work-heading {
+    max-width: 700px;
+    margin-bottom: 45px;
+}
+
+.founder-page .founder-work-heading > p:last-child {
+    max-width: 580px;
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 22px 0 0;
+}
+
+.founder-page .founder-work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--founder-border);
+    border-left: 1px solid var(--founder-border);
+}
+
+.founder-page .founder-work-item {
+    min-height: 225px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px;
+    background: #0d0d0d;
+    border-right: 1px solid var(--founder-border);
+    border-bottom: 1px solid var(--founder-border);
+    text-decoration: none;
+    transition: background .3s ease;
+}
+
+.founder-page .founder-work-item:hover {
+    background: #17140f;
+}
+
+.founder-page .founder-work-item > span {
+    color: var(--founder-gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.founder-page .founder-work-item h3 {
+    color: #f3f0e9;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.15;
+    margin: 0 0 10px;
+    transition: color .3s ease;
+}
+
+.founder-page .founder-work-item:hover h3 {
+    color: var(--founder-gold-light);
+}
+
+.founder-page .founder-work-item p {
+    max-width: 250px;
+    color: #999;
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.founder-page .founder-work-item b {
+    position: absolute;
+    right: 27px;
+    bottom: 25px;
+    color: var(--founder-gold);
+    font-size: 20px;
+    font-weight: 400;
+    transition: transform .3s ease;
+}
+
+.founder-page .founder-work-item:hover b {
+    transform: translate(4px, -4px);
+}
+
+/* =========================================================
+   07 — PRESS & MEDIA
+   ========================================================= */
+
+.founder-page .founder-press-section {
+    background: #101010;
+}
+
+.founder-page .founder-press-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: .7fr 1.3fr;
+    gap: 65px;
+    padding: 55px;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(201,169,110,.09), transparent 35%),
+        #151515;
+    border: 1px solid var(--founder-border);
+}
+
+.founder-page .founder-press-label {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.founder-page .founder-press-label .eyebrow {
+    margin: 0;
+}
+
+.founder-page .founder-press-date {
+    color: #999;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+.founder-page .founder-press-publication {
+    color: var(--founder-gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin: 0 0 20px;
+}
+
+.founder-page .founder-press-content h2 {
+    color: #f2eee5;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 500;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.founder-page .founder-press-divider {
+    height: 1px;
+    width: 100%;
+    background: var(--founder-border);
+    margin: 35px 0 25px;
+}
+
+.founder-page .founder-press-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 45px;
+}
+
+.founder-page .founder-press-footer > div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.founder-page .founder-press-footer span {
+    color: #aaa;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.founder-page .founder-press-footer strong {
+    color: #eee;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   08 — FINAL CTA
+   ========================================================= */
+
+.founder-page .founder-final-cta {
+    position: relative;
+    padding-block: 110px;
+    overflow: hidden;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 100%, rgba(201,169,110,.12), transparent 55%),
+        #090909;
+    border-top: 1px solid rgba(201,169,110,.15);
+}
+
+.founder-page .founder-final-cta .container {
+    position: relative;
+    z-index: 1;
+}
+
+.founder-page .founder-final-cta h2 {
+    max-width: 850px;
+    color: #fff;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(46px, 6.5vw, 78px);
+    font-weight: 500;
+    line-height: 1.05;
+    margin: 0 auto 22px;
+}
+
+.founder-page .founder-final-cta h2 span {
+    display: block;
+    color: var(--founder-gold);
+    font-style: italic;
+}
+
+.founder-page .founder-final-cta .container > p:not(.eyebrow) {
+    max-width: 620px;
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0 auto;
+}
+
+.founder-page .founder-cta-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 35px;
+}
+
+/* =========================================================
+   ACCESSIBILITY & INTERACTION
+   ========================================================= */
+
+.founder-page a:focus-visible {
+    outline: 2px solid var(--founder-gold-light);
+    outline-offset: 5px;
+}
+
+.founder-page .founder-work-item:focus-visible {
+    outline-offset: -5px;
+}
+
+.founder-page a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+@@media (prefers-reduced-motion: reduce) {
+    .founder-page *,
+    .founder-page *::before,
+    .founder-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — LARGE LAPTOPS
+   ========================================================= */
+
+@@media (max-width: 1200px) {
+    .founder-page .founder-grid {
+        gap: 55px;
+    }
+
+    .founder-page .founder-story-grid,
+    .founder-page .founder-vision-section .content-grid {
+        gap: 65px;
+    }
+
+    .founder-page .founder-values-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .founder-page .founder-value-card {
+        min-height: 220px;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — TABLETS / IPAD
+   ========================================================= */
+
+@@media (max-width: 900px) {
+    .founder-page .page-section {
+        padding-block: 80px;
+    }
+
+    .founder-page .founder-hero {
+        min-height: 630px;
+        background-position: 60% center;
+    }
+
+    .founder-page .founder-grid {
+        grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+        gap: 35px;
+    }
+
+    .founder-page .founder-visual {
+        min-height: 500px;
+    }
+
+    .founder-page .founder-visual-inner {
+        height: 470px;
+    }
+
+    .founder-page .founder-story-grid,
+    .founder-page .founder-vision-section .content-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+
+    .founder-page .founder-story-heading {
+        position: static;
+    }
+
+    .founder-page .founder-work-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .founder-page .founder-press-card {
+        gap: 35px;
+        padding: 38px;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+   ========================================================= */
+
+@@media (max-width: 650px) {
+    .founder-page .container {
+        width: min(100% - 36px, 520px);
+    }
+
+    .founder-page .page-section {
+        padding-block: 65px;
+    }
+
+    .founder-page .section-topline {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 9px;
+        margin-bottom: 35px;
+    }
+
+    .founder-page .section-location {
+        text-align: left;
+    }
+
+    .founder-page .founder-hero {
+        min-height: 650px;
+        align-items: center;
+        background-position: 62% center;
+    }
+
+    .founder-page .founder-hero-overlay {
+        background: linear-gradient(90deg, rgba(5,5,5,.94), rgba(5,5,5,.73));
+    }
+
+    .founder-page .founder-hero-content {
+        padding-top: 75px;
+        padding-bottom: 95px;
+    }
+
+    .founder-page .founder-hero h1 {
+        font-size: clamp(53px, 13vw, 76px);
+        letter-spacing: -1px;
+    }
+
+    .founder-page .founder-hero-description {
+        font-size: 13px;
+        line-height: 1.85;
+    }
+
+    .founder-page .founder-hero-actions {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 22px;
+        margin-top: 28px;
+    }
+
+    .founder-page .founder-hero-bottom {
+        left: 18px;
+        right: 18px;
+        bottom: -50px;
+        flex-direction: column;
+        gap: 9px;
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+
+    .founder-page .founder-grid,
+    .founder-page .founder-story-grid,
+    .founder-page .founder-vision-section .content-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .founder-page .founder-visual {
+        min-height: auto;
+    }
+
+    .founder-page .founder-visual-inner {
+        height: auto;
+        aspect-ratio: 4 / 5;
+    }
+
+    .founder-page .founder-content h2 {
+        font-size: 49px;
+    }
+
+    .founder-page .founder-description {
+        font-size: 13px;
+    }
+
+    .founder-page .section-heading {
+        font-size: clamp(40px, 11vw, 55px);
+    }
+
+    .founder-page .founder-philosophy-intro h2 {
+        font-size: clamp(39px, 10vw, 53px);
+    }
+
+    .founder-page .founder-values-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 11px;
+    }
+
+    .founder-page .founder-value-card {
+        min-height: 225px;
+        padding: 22px 17px;
+    }
+
+    .founder-page .founder-value-number {
+        margin-bottom: 25px;
+    }
+
+    .founder-page .founder-value-card h3 {
+        font-size: 21px;
+    }
+
+    .founder-page .founder-value-card p {
+        font-size: 11px;
+    }
+
+    .founder-page .founder-work-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .founder-page .founder-work-item {
+        min-height: 190px;
+        padding: 25px;
+    }
+
+    .founder-page .founder-press-card {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 27px 22px;
+    }
+
+    .founder-page .founder-press-content h2 {
+        font-size: 34px;
+    }
+
+    .founder-page .founder-press-footer {
+        gap: 25px;
+    }
+
+    .founder-page .founder-final-cta {
+        padding-block: 75px;
+    }
+
+    .founder-page .founder-final-cta h2 {
+        font-size: clamp(43px, 11vw, 58px);
+    }
+
+    .founder-page .founder-cta-actions {
+        flex-direction: column;
+        gap: 22px;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE — SMALL PHONES
+   ========================================================= */
+
+@@media (max-width: 390px) {
+    .founder-page .container {
+        width: calc(100% - 30px);
+    }
+
+    .founder-page .founder-hero h1 {
+        font-size: 49px;
+    }
+
+    .founder-page .founder-values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .founder-page .founder-value-card {
+        min-height: auto;
+    }
+
+    .founder-page .founder-value-number {
+        margin-bottom: 18px;
+    }
+
+    .founder-page .founder-press-content h2 {
+        font-size: 30px;
+    }
+
+    .founder-page .founder-press-footer {
+        flex-direction: column;
+        gap: 18px;
+    }
+}
+
+/* =========================================================
+   EXTRA RESPONSIVE SAFETY
+   ========================================================= */
+
+@@media (max-width: 480px) {
+    .founder-page .founder-hero .btn,
+    .founder-page .founder-content .btn,
+    .founder-page .founder-cta-actions .btn {
+        max-width: 100%;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .founder-page .founder-press-card {
+        min-width: 0;
+    }
+
+    .founder-page .founder-press-content {
+        min-width: 0;
+    }
+
+    .founder-page .founder-press-content h2 {
+        overflow-wrap: anywhere;
+    }
+
+    .founder-page .founder-work-item h3 {
+        overflow-wrap: anywhere;
+    }
+}
+</style>
+}
+
+<div class="founder-page">
+
+    <!-- 01 — FOUNDER HERO -->
+    <section class="founder-hero" aria-label="SAK Films founder introduction">
+        <div class="founder-hero-overlay"></div>
+
+        <div class="container founder-hero-content">
+            <p class="eyebrow">THE PERSON BEHIND THE VISION</p>
+
+            <h1>
+                A vision built on
+                <span>creativity.</span>
+            </h1>
+
+            <p class="founder-hero-description">
+                Meet Sami Asim Khan, Founder and CEO of SAK Films —
+                a creative production brand bringing ideas and stories
+                to life through visual storytelling.
+            </p>
+
+            <div class="founder-hero-actions">
+                <a href="#founder-profile" class="btn btn-primary">
+                    DISCOVER HIS STORY
+                    <span aria-hidden="true">↓</span>
+                </a>
+
+                <a href="/contact" class="founder-text-link">
+                    CONNECT WITH SAK FILMS ↗
+                </a>
+            </div>
+
+            <div class="founder-hero-bottom">
+                <span>SAK FILMS · EST. 2016</span>
+                <span>DUBAI, UNITED ARAB EMIRATES</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 02 — FOUNDER PROFILE -->
+    <section class="founder-section page-section" id="founder-profile">
+        <div class="container">
+
+            <div class="section-topline">
+                <span class="section-number">01 / FOUNDER PROFILE</span>
+                <span class="section-location">SAK FILMS · DUBAI, UAE</span>
+            </div>
+
+            <div class="founder-grid">
+
+                <div class="founder-visual">
+                    <div class="founder-visual-inner">
+                        <img src="~/images/sami.png"
+                             alt="Sami Asim Khan, Founder and CEO of SAK Films"
+                             loading="lazy"
+                             decoding="async"
+                             asp-append-version="true" />
+                    </div>
+
+                    <p class="founder-visual-caption">
+                        SAMI ASIM KHAN · FOUNDER & CEO
+                    </p>
+                </div>
+
+                <div class="founder-content">
+                    <p class="eyebrow">FOUNDER & CEO</p>
+
+                    <h2>Sami Asim Khan<span>.</span></h2>
+
+                    <p class="founder-role">
+                        FOUNDER & CEO — SAK FILMS
+                    </p>
+
+                    <div class="gold-divider"></div>
+
+                    <p class="founder-description">
+                        Sami Asim Khan is the Founder and CEO of SAK Films,
+                        a Dubai-based creative production brand established
+                        in 2016. His work brings together an interest in
+                        creative expression, media and visual storytelling.
+                    </p>
+
+                    <p class="founder-description">
+                        Through SAK Films, Sami is associated with a creative
+                        approach to producing visual content for brands,
+                        events and digital platforms. The brand focuses on
+                        turning ideas into engaging visual experiences.
+                    </p>
+
+                    <p class="founder-description">
+                        His vision is centred on creating work that communicates
+                        clearly, connects with audiences and gives every
+                        project its own visual identity.
+                    </p>
+
+                    <p class="founder-description">
+                        From the initial idea to the final presentation,
+                        the intention is to bring creativity, planning
+                        and quality together in every production.
+                    </p>
+
+                    <a class="btn btn-primary" href="/contact">
+                        CONNECT WITH OUR TEAM
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 03 — FOUNDER JOURNEY -->
+    <section class="founder-story-section page-section" id="founder-journey">
+        <div class="container">
+
+            <div class="section-topline">
+                <span class="section-number">02 / THE JOURNEY</span>
+                <span class="section-location">A CREATIVE JOURNEY</span>
+            </div>
+
+            <div class="founder-story-grid">
+                <div class="founder-story-heading">
+                    <p class="eyebrow">BEHIND THE BRAND</p>
+
+                    <h2 class="section-heading">
+                        More than a name.
+                        <span>A creative vision.</span>
+                    </h2>
+                </div>
+
+                <div class="founder-story-copy">
+                    <p>
+                        Every creative brand begins with an idea. For SAK Films,
+                        that idea was to create visual content that does more
+                        than simply document a moment — it should communicate
+                        a story and leave a meaningful impression.
+                    </p>
+
+                    <p>
+                        Established in 2016, SAK Films developed around this
+                        creative direction. Based in Dubai, the brand works
+                        across different areas of visual production, including
+                        brand films, event videography, social media content,
+                        real estate films and professional photography.
+                    </p>
+
+                    <p>
+                        The journey reflects a continuing interest in visual
+                        communication and the possibilities of digital media.
+                        Each project presents an opportunity to explore a new
+                        idea, understand a different audience and create
+                        content with a clear purpose.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04 — THE VISION -->
+    <section class="founder-vision-section page-section" id="founder-vision">
+        <div class="container">
+
+            <div class="section-topline">
+                <span class="section-number">03 / THE VISION</span>
+                <span class="section-location">CREATIVE DIRECTION</span>
+            </div>
+
+            <div class="content-grid">
+                <div>
+                    <p class="eyebrow">THE IDEA BEHIND THE BRAND</p>
+
+                    <h2 class="section-heading">
+                        Creativity with
+                        <span>a clear purpose.</span>
+                    </h2>
+                </div>
+
+                <div>
+                    <p>
+                        SAK Films was established around a creative vision:
+                        to bring ideas and stories to life through visual
+                        production. The goal is to create content that
+                        communicates a message while maintaining a strong
+                        visual identity.
+                    </p>
+
+                    <p>
+                        The brand's work spans brand storytelling, events,
+                        digital content, property visuals and photography.
+                        Each project begins with understanding the purpose
+                        behind the visuals and the message they need to convey.
+                    </p>
+
+                    <p>
+                        The focus remains on thoughtful creative direction,
+                        professional execution and meaningful storytelling.
+                        These principles help guide the creative process
+                        from concept development to final delivery.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 05 — CREATIVE PHILOSOPHY -->
+    <section class="founder-philosophy-section page-section" id="creative-philosophy">
+        <div class="container">
+
+            <div class="section-topline">
+                <span class="section-number">04 / CREATIVE PHILOSOPHY</span>
+                <span class="section-location">THE SAK FILMS APPROACH</span>
+            </div>
+
+            <div class="founder-philosophy-intro">
+                <p class="eyebrow">A WAY OF THINKING</p>
+
+                <h2>
+                    Every frame has a purpose.
+                    <span>Every story matters.</span>
+                </h2>
+
+                <p>
+                    A thoughtful production starts with understanding
+                    the story. The creative process is shaped around
+                    the message, the audience and the experience
+                    the final content should create.
+                </p>
+            </div>
+
+            <div class="founder-values-grid">
+
+                <article class="founder-value-card">
+                    <span class="founder-value-number">01</span>
+                    <h3>Creative Thinking</h3>
+                    <p>
+                        Exploring ideas and identifying the right visual
+                        direction for every project.
+                    </p>
+                </article>
+
+                <article class="founder-value-card">
+                    <span class="founder-value-number">02</span>
+                    <h3>Purposeful Storytelling</h3>
+                    <p>
+                        Building visual stories around a clear message
+                        and the intended audience.
+                    </p>
+                </article>
+
+                <article class="founder-value-card">
+                    <span class="founder-value-number">03</span>
+                    <h3>Professional Execution</h3>
+                    <p>
+                        Giving attention to planning, production and
+                        the details that shape the final result.
+                    </p>
+                </article>
+
+                <article class="founder-value-card">
+                    <span class="founder-value-number">04</span>
+                    <h3>Meaningful Results</h3>
+                    <p>
+                        Creating visual content designed to communicate
+                        ideas and leave a lasting impression.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 06 — AREAS OF WORK -->
+    <section class="founder-work-section page-section" id="areas-of-work">
+        <div class="container">
+
+            <div class="section-topline">
+                <span class="section-number">05 / AREAS OF WORK</span>
+                <span class="section-location">VISUAL PRODUCTION</span>
+            </div>
+
+            <div class="founder-work-heading">
+                <p class="eyebrow">THE CREATIVE WORLD OF SAK FILMS</p>
+
+                <h2 class="section-heading">
+                    Stories across
+                    <span>different formats.</span>
+                </h2>
+
+                <p>
+                    SAK Films brings its creative production approach
+                    to a range of visual formats and project requirements.
+                </p>
+            </div>
+
+            <div class="founder-work-grid">
+
+                <a href="/services/brand-films" class="founder-work-item">
+                    <span>01</span>
+                    <h3>Brand Films</h3>
+                    <p>Visual storytelling for brands and businesses.</p>
+                    <b aria-hidden="true">↗</b>
+                </a>
+
+                <a href="/services/event-videography" class="founder-work-item">
+                    <span>02</span>
+                    <h3>Event Videography</h3>
+                    <p>Capturing events through cinematic visuals.</p>
+                    <b aria-hidden="true">↗</b>
+                </a>
+
+                <a href="/services/social-media-reels" class="founder-work-item">
+                    <span>03</span>
+                    <h3>Social Media Content</h3>
+                    <p>Creative content for digital platforms.</p>
+                    <b aria-hidden="true">↗</b>
+                </a>
+
+                <a href="/services/real-estate-films" class="founder-work-item">
+                    <span>04</span>
+                    <h3>Real Estate Films</h3>
+                    <p>Presenting properties through visual media.</p>
+                    <b aria-hidden="true">↗</b>
+                </a>
+
+                <a href="/services/photography" class="founder-work-item">
+                    <span>05</span>
+                    <h3>Photography</h3>
+                    <p>Professional photography for different needs.</p>
+                    <b aria-hidden="true">↗</b>
+                </a>
+
+                <a href="/services" class="founder-work-item">
+                    <span>06</span>
+                    <h3>Creative Production</h3>
+                    <p>Creative production for ideas and stories.</p>
+                    <b aria-hidden="true">↗</b>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 07 — PRESS & MEDIA -->
+    <section class="founder-press-section page-section" id="press-media">
+        <div class="container">
+
+            <div class="section-topline">
+                <span class="section-number">06 / PRESS & MEDIA</span>
+                <span class="section-location">MEDIA FEATURE</span>
+            </div>
+
+            <div class="founder-press-card">
+
+                <div class="founder-press-label">
+                    <span class="eyebrow">FEATURED IN THE MEDIA</span>
+                    <span class="founder-press-date">23 SEPTEMBER 2023</span>
+                </div>
+
+                <div class="founder-press-content">
+                    <p class="founder-press-publication">
+                        UAE TIMES
+                    </p>
+
+                    <h2>
+                        “Sami Asim Khan – A Producer, YouTuber and more,
+                        owns a number of tags to his hat of achievements.”
+                    </h2>
+
+                    <div class="founder-press-divider"></div>
+
+                    <div class="founder-press-footer">
+                        <div>
+                            <span>PUBLICATION</span>
+                            <strong>UAE Times</strong>
+                        </div>
+
+                        <div>
+                            <span>PUBLICATION DATE</span>
+                            <strong>September 23, 2023</strong>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 08 — FINAL CTA -->
+    <section class="page-cta founder-final-cta">
+        <div class="container">
+
+            <p class="eyebrow">
+                THE NEXT STORY STARTS WITH YOU
+            </p>
+
+            <h2>
+                Let's create something
+                <span>worth remembering.</span>
+            </h2>
+
+            <p>
+                Have an idea, a brand or an event that deserves a visual story?
+                Connect with SAK Films and let's start a conversation.
+            </p>
+
+            <div class="founder-cta-actions">
+                <a class="btn btn-primary" href="/contact">
+                    START A CONVERSATION
+                    <span aria-hidden="true">↗</span>
+                </a>
+
+                <a class="founder-text-link" href="/portfolio">
+                    EXPLORE OUR WORK ↗
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+</div>

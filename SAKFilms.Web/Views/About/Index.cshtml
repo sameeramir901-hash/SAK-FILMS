@@ -1,0 +1,1198 @@
+
+@{
+    ViewData["Title"] = "About SAK Films | Creative Film Production Company Dubai";
+    ViewData["Description"] = "Discover SAK Films, a Dubai-based creative production brand established in 2016. Explore our approach to brand films, event videography, social media content and visual storytelling.";
+}
+
+@section Styles {
+<style>
+    .about-page {
+        --about-gold: #c9a96e;
+        --about-gold-light: #e0c18a;
+        --about-text: #e9e5dc;
+        --about-muted: #a6a29a;
+        --about-border: rgba(201,169,110,.22);
+        --about-surface: #11110f;
+        --about-surface-light: #171714;
+        color: var(--about-text);
+        overflow: hidden;
+    }
+
+    .about-page img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .about-page a {
+        text-decoration: none;
+    }
+
+    .about-page .about-gold {
+        color: var(--about-gold);
+    }
+
+    /* HERO */
+
+    .about-page .about-hero {
+        position: relative;
+        min-height: 650px;
+        display: flex;
+        align-items: center;
+        isolation: isolate;
+        background: #10100e;
+        overflow: hidden;
+    }
+
+    .about-page .about-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        background:
+            linear-gradient(90deg,
+                rgba(8,8,7,.98) 0%,
+                rgba(8,8,7,.90) 42%,
+                rgba(8,8,7,.35) 100%),
+            url("https://static.wixstatic.com/media/7610fb_165bf50853664ad59841954f65ce0550~mv2.png/v1/fill/w_1600%2Ch_900%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/7610fb_165bf50853664ad59841954f65ce0550~mv2.png")
+            center 42% / cover no-repeat;
+    }
+
+    .about-page .about-hero::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0;
+        height: 150px;
+        z-index: -1;
+        background: linear-gradient(transparent, #0c0c0a);
+        pointer-events: none;
+    }
+
+    .about-page .about-hero .container {
+        position: relative;
+        z-index: 2;
+        padding-top: 105px;
+        padding-bottom: 105px;
+    }
+
+    .about-page .about-hero .eyebrow {
+        color: var(--about-gold-light);
+        letter-spacing: 3px;
+        font-size: 11px;
+        margin-bottom: 25px;
+    }
+
+    .about-page .about-hero h1 {
+        max-width: 850px;
+        font-size: clamp(48px, 7vw, 88px);
+        line-height: 1.04;
+        letter-spacing: -2px;
+        margin: 0 0 25px;
+    }
+
+    .about-page .about-hero h1 span {
+        color: var(--about-gold);
+        display: block;
+    }
+
+    .about-page .about-hero-description {
+        max-width: 610px;
+        color: #c3beb4;
+        font-size: 17px;
+        line-height: 1.9;
+        margin-bottom: 32px;
+    }
+
+    .about-page .about-hero-meta {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        flex-wrap: wrap;
+        margin-top: 65px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255,255,255,.15);
+        color: #b9b3a9;
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .about-page .about-hero-meta span + span::before {
+        content: "•";
+        color: var(--about-gold);
+        margin-right: 22px;
+    }
+
+    /* INTRODUCTION */
+
+    .about-page .about-intro {
+        padding-top: 115px;
+        padding-bottom: 115px;
+    }
+
+    .about-page .about-section-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--about-gold);
+        font-size: 10px;
+        letter-spacing: 2.5px;
+        font-weight: 600;
+        margin-bottom: 25px;
+    }
+
+    .about-page .about-section-label::before {
+        content: "";
+        width: 30px;
+        height: 1px;
+        background: var(--about-gold);
+    }
+
+    .about-page .about-intro-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.05fr;
+        gap: 85px;
+        align-items: start;
+    }
+
+    .about-page .about-intro-heading h2 {
+        max-width: 570px;
+        font-size: clamp(34px, 4vw, 54px);
+        line-height: 1.2;
+        margin: 0;
+    }
+
+    .about-page .about-intro-heading h2 span {
+        color: var(--about-gold);
+    }
+
+    .about-page .about-intro-copy p,
+    .about-page .about-approach-copy p {
+        color: var(--about-muted);
+        font-size: 15px;
+        line-height: 2;
+        margin: 0 0 18px;
+    }
+
+    .about-page .about-intro-copy p:last-child,
+    .about-page .about-approach-copy p:last-child {
+        margin-bottom: 0;
+    }
+
+    .about-page .about-intro-note {
+        margin-top: 35px;
+        padding: 20px 24px;
+        border-left: 2px solid var(--about-gold);
+        background: rgba(201,169,110,.055);
+        color: #d6c7a9;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    /* BRAND INFORMATION STRIP */
+
+    .about-page .about-facts {
+        border-top: 1px solid var(--about-border);
+        border-bottom: 1px solid var(--about-border);
+        background: #10100e;
+    }
+
+    .about-page .about-facts-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .about-page .about-fact {
+        padding: 32px 25px;
+        text-align: center;
+    }
+
+    .about-page .about-fact + .about-fact {
+        border-left: 1px solid var(--about-border);
+    }
+
+    .about-page .about-fact strong {
+        display: block;
+        color: var(--about-gold-light);
+        font-size: 27px;
+        font-weight: 500;
+        margin-bottom: 8px;
+    }
+
+    .about-page .about-fact span {
+        color: var(--about-muted);
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    /* SERVICES */
+
+    .about-page .about-services {
+        padding-top: 115px;
+        padding-bottom: 120px;
+    }
+
+    .about-page .about-section-heading {
+        max-width: 720px;
+        margin-bottom: 50px;
+    }
+
+    .about-page .about-section-heading h2 {
+        font-size: clamp(34px, 4vw, 55px);
+        line-height: 1.15;
+        margin: 0 0 18px;
+    }
+
+    .about-page .about-section-heading h2 span {
+        color: var(--about-gold);
+    }
+
+    .about-page .about-section-heading > p:last-child {
+        color: var(--about-muted);
+        max-width: 650px;
+        line-height: 1.9;
+        font-size: 14px;
+    }
+
+    .about-page .about-service-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px;
+    }
+
+    .about-page .about-service-card {
+        position: relative;
+        min-width: 0;
+        overflow: hidden;
+        background: var(--about-surface);
+        border: 1px solid var(--about-border);
+        transition: border-color .35s ease, transform .35s ease;
+    }
+
+    .about-page .about-service-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(201,169,110,.65);
+    }
+
+    .about-page .about-service-image {
+        height: 280px;
+        position: relative;
+        overflow: hidden;
+        background: #1a1a17;
+    }
+
+    .about-page .about-service-image img {
+        transition: transform .7s ease;
+    }
+
+    .about-page .about-service-card:hover .about-service-image img {
+        transform: scale(1.045);
+    }
+
+    .about-page .about-service-image::after {
+        content: "";
+        position: absolute;
+        inset: 35% 0 0;
+        background: linear-gradient(transparent, rgba(10,10,9,.45));
+        pointer-events: none;
+    }
+
+    .about-page .about-service-body {
+        padding: 30px 32px 32px;
+    }
+
+    .about-page .about-service-index {
+        display: block;
+        color: var(--about-gold);
+        font-size: 10px;
+        letter-spacing: 2px;
+        margin-bottom: 13px;
+    }
+
+    .about-page .about-service-body h3 {
+        color: #f1eee7;
+        font-size: 26px;
+        line-height: 1.3;
+        margin: 0 0 13px;
+    }
+
+    .about-page .about-service-body p {
+        color: var(--about-muted);
+        font-size: 14px;
+        line-height: 1.85;
+        margin: 0 0 23px;
+    }
+
+    .about-page .about-service-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--about-gold-light);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        transition: gap .25s ease;
+    }
+
+    .about-page .about-service-link:hover {
+        gap: 18px;
+        color: #fff;
+    }
+
+    .about-page .about-service-link span {
+        font-size: 17px;
+    }
+
+    .about-page .about-service-card:last-child {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .about-page .about-service-card:last-child .about-service-image {
+        height: 100%;
+        min-height: 280px;
+    }
+
+    .about-page .about-service-card:last-child .about-service-body {
+        align-self: center;
+    }
+
+    /* APPROACH */
+
+    .about-page .about-approach {
+        position: relative;
+        padding-top: 110px;
+        padding-bottom: 110px;
+        background: #11110f;
+        border-top: 1px solid var(--about-border);
+        border-bottom: 1px solid var(--about-border);
+    }
+
+    .about-page .about-approach-grid {
+        display: grid;
+        grid-template-columns: .9fr 1.1fr;
+        gap: 90px;
+        align-items: start;
+    }
+
+    .about-page .about-approach-heading h2 {
+        font-size: clamp(35px, 4vw, 53px);
+        line-height: 1.18;
+        margin: 0;
+    }
+
+    .about-page .about-approach-heading h2 span {
+        color: var(--about-gold);
+    }
+
+    .about-page .about-approach-copy {
+        padding-top: 10px;
+    }
+
+    .about-page .about-approach-image {
+        margin-top: 55px;
+        height: 390px;
+        overflow: hidden;
+        border: 1px solid var(--about-border);
+    }
+
+    .about-page .about-approach-image img {
+        object-position: center 45%;
+    }
+
+    /* PROCESS */
+
+    .about-page .about-process {
+        padding-top: 115px;
+        padding-bottom: 120px;
+    }
+
+    .about-page .about-process-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin-top: 48px;
+        border-top: 1px solid var(--about-border);
+        border-bottom: 1px solid var(--about-border);
+    }
+
+    .about-page .about-process-card {
+        padding: 32px 25px 35px;
+        min-width: 0;
+        background: transparent;
+        transition: background .3s ease;
+    }
+
+    .about-page .about-process-card + .about-process-card {
+        border-left: 1px solid var(--about-border);
+    }
+
+    .about-page .about-process-card:hover {
+        background: rgba(201,169,110,.055);
+    }
+
+    .about-page .about-process-number {
+        display: block;
+        color: var(--about-gold);
+        font-size: 12px;
+        letter-spacing: 2px;
+        margin-bottom: 35px;
+    }
+
+    .about-page .about-process-card h3 {
+        font-size: 23px;
+        color: #f0ede6;
+        margin: 0 0 13px;
+    }
+
+    .about-page .about-process-card p {
+        color: var(--about-muted);
+        font-size: 13px;
+        line-height: 1.9;
+        margin: 0;
+    }
+
+    .about-page .about-process-line {
+        display: block;
+        width: 35px;
+        height: 2px;
+        background: var(--about-gold);
+        margin-bottom: 22px;
+    }
+
+    /* CTA */
+
+    .about-page .about-final-cta {
+        position: relative;
+        overflow: hidden;
+        background:
+            radial-gradient(ellipse at 80% 50%,
+                rgba(201,169,110,.13),
+                transparent 45%),
+            #11110f;
+        border-top: 1px solid var(--about-border);
+        text-align: center;
+    }
+
+    .about-page .about-final-cta .container {
+        padding-top: 95px;
+        padding-bottom: 100px;
+    }
+
+    .about-page .about-final-cta h2 {
+        max-width: 780px;
+        margin: 0 auto 20px;
+        font-size: clamp(36px, 5vw, 62px);
+        line-height: 1.15;
+    }
+
+    .about-page .about-final-cta h2 span {
+        color: var(--about-gold);
+    }
+
+    .about-page .about-final-cta .about-cta-description {
+        max-width: 570px;
+        margin: 0 auto 30px;
+        color: var(--about-muted);
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .about-page .about-final-cta .eyebrow {
+        color: var(--about-gold);
+        letter-spacing: 2.5px;
+        margin-bottom: 20px;
+    }
+
+    /* TABLET */
+
+    @@media (max-width: 991px) {
+        .about-page .about-hero {
+            min-height: 570px;
+        }
+
+        .about-page .about-intro-grid,
+        .about-page .about-approach-grid {
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .about-page .about-service-image {
+            height: 230px;
+        }
+
+        .about-page .about-service-body {
+            padding: 25px;
+        }
+
+        .about-page .about-process-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .about-page .about-process-card:nth-child(3) {
+            border-left: 0;
+            border-top: 1px solid var(--about-border);
+        }
+
+        .about-page .about-process-card:nth-child(4) {
+            border-top: 1px solid var(--about-border);
+        }
+
+        .about-page .about-approach-image {
+            height: 320px;
+        }
+    }
+
+    /* MOBILE */
+
+    @@media (max-width: 767px) {
+        .about-page .about-hero {
+            min-height: 600px;
+        }
+
+        .about-page .about-hero::before {
+            background:
+                linear-gradient(90deg,
+                    rgba(8,8,7,.94),
+                    rgba(8,8,7,.65)),
+                url("https://static.wixstatic.com/media/7610fb_165bf50853664ad59841954f65ce0550~mv2.png/v1/fill/w_1200%2Ch_900%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/7610fb_165bf50853664ad59841954f65ce0550~mv2.png")
+                center / cover no-repeat;
+        }
+
+        .about-page .about-hero .container {
+            padding-top: 85px;
+            padding-bottom: 70px;
+        }
+
+        .about-page .about-hero h1 {
+            font-size: clamp(43px, 11vw, 65px);
+            letter-spacing: -1.5px;
+        }
+
+        .about-page .about-hero-description {
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .about-page .about-hero-meta {
+            margin-top: 45px;
+            gap: 12px;
+            font-size: 9px;
+        }
+
+        .about-page .about-hero-meta span + span::before {
+            margin-right: 12px;
+        }
+
+        .about-page .about-intro,
+        .about-page .about-services,
+        .about-page .about-process {
+            padding-top: 75px;
+            padding-bottom: 75px;
+        }
+
+        .about-page .about-intro-grid,
+        .about-page .about-approach-grid {
+            grid-template-columns: 1fr;
+            gap: 28px;
+        }
+
+        .about-page .about-intro-heading h2,
+        .about-page .about-approach-heading h2 {
+            font-size: 36px;
+        }
+
+        .about-page .about-intro-copy p,
+        .about-page .about-approach-copy p {
+            font-size: 14px;
+        }
+
+        .about-page .about-fact {
+            padding: 24px 8px;
+        }
+
+        .about-page .about-fact strong {
+            font-size: 22px;
+        }
+
+        .about-page .about-fact span {
+            font-size: 8px;
+            letter-spacing: 1px;
+        }
+
+        .about-page .about-service-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .about-page .about-service-card:last-child {
+            grid-column: auto;
+            display: block;
+        }
+
+        .about-page .about-service-card:last-child .about-service-image {
+            height: 240px;
+            min-height: 0;
+        }
+
+        .about-page .about-service-image {
+            height: 245px;
+        }
+
+        .about-page .about-service-body {
+            padding: 25px 22px 27px;
+        }
+
+        .about-page .about-service-body h3 {
+            font-size: 23px;
+        }
+
+        .about-page .about-approach {
+            padding-top: 75px;
+            padding-bottom: 75px;
+        }
+
+        .about-page .about-approach-image {
+            height: 260px;
+            margin-top: 35px;
+        }
+
+        .about-page .about-process-grid {
+            grid-template-columns: 1fr;
+            margin-top: 32px;
+        }
+
+        .about-page .about-process-card,
+        .about-page .about-process-card:nth-child(3),
+        .about-page .about-process-card:nth-child(4) {
+            padding: 26px 20px;
+            border-left: 0;
+            border-top: 1px solid var(--about-border);
+        }
+
+        .about-page .about-process-card:first-child {
+            border-top: 0;
+        }
+
+        .about-page .about-process-number {
+            margin-bottom: 20px;
+        }
+
+        .about-page .about-final-cta .container {
+            padding-top: 75px;
+            padding-bottom: 75px;
+        }
+    }
+
+    /* SMALL PHONES */
+
+    @@media (max-width: 380px) {
+        .about-page .about-hero h1 {
+            font-size: 40px;
+        }
+
+        .about-page .about-hero-meta {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .about-page .about-hero-meta span + span::before {
+            display: none;
+        }
+
+        .about-page .about-intro-heading h2,
+        .about-page .about-approach-heading h2 {
+            font-size: 32px;
+        }
+
+        .about-page .about-service-image {
+            height: 210px;
+        }
+
+        .about-page .about-service-body {
+            padding: 22px 18px;
+        }
+    }
+
+    /* REDUCED MOTION ACCESSIBILITY */
+
+    @@media (prefers-reduced-motion: reduce) {
+        .about-page *,
+        .about-page *::before,
+        .about-page *::after {
+            scroll-behavior: auto !important;
+            transition-duration: .01ms !important;
+        }
+    }
+</style>
+}
+
+<div class="about-page">
+
+    <!-- 01 / HERO -->
+    <section class="page-hero about-hero">
+        <div class="container">
+
+            <p class="eyebrow">
+                THE STORY OF SAK FILMS · DUBAI
+            </p>
+
+            <h1>
+                Creativity with
+                <span>Purpose.</span>
+            </h1>
+
+            <p class="about-hero-description">
+                We turn ideas, people and moments into visual stories
+                that communicate with purpose and leave a lasting impression.
+            </p>
+
+            <a class="btn btn-primary" href="/contact">
+                Start a Conversation
+                <i class="bi bi-arrow-up-right"></i>
+            </a>
+
+            <div class="about-hero-meta">
+                <span>SAK FILMS</span>
+                <span>ESTABLISHED 2016</span>
+                <span>DUBAI, UAE</span>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- 02 / WHO WE ARE -->
+    <section class="page-section about-intro">
+        <div class="container">
+
+            <div class="about-intro-grid">
+
+                <div class="about-intro-heading">
+                    <p class="about-section-label">
+                        01 / WHO WE ARE
+                    </p>
+
+                    <h2>
+                        Visual storytelling,
+                        <span>built around your vision.</span>
+                    </h2>
+                </div>
+
+                <div class="about-intro-copy">
+
+                    <p>
+                        SAK Films is a Dubai-based creative production brand
+                        established in 2016. We bring together creative thinking
+                        and visual storytelling to produce content for brands,
+                        events and digital platforms.
+                    </p>
+
+                    <p>
+                        Our creative focus includes brand films, event videography,
+                        social media content, real estate visuals and photography.
+                        We approach every project by first understanding its purpose,
+                        audience and story.
+                    </p>
+
+                    <p>
+                        We believe that strong visuals should do more than look
+                        beautiful. They should communicate something meaningful,
+                        express an identity and help an audience connect with the subject.
+                    </p>
+
+                    <p>
+                        Whether the requirement is a brand introduction, an event
+                        film or a collection of digital assets, the creative direction
+                        should always serve the project's objective.
+                    </p>
+
+                    <div class="about-intro-note">
+                        Creative thinking. Purposeful storytelling.
+                        Visual content shaped around your vision.
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- BRAND FACTS -->
+    <section class="about-facts">
+        <div class="container">
+
+            <div class="about-facts-grid">
+
+                <div class="about-fact">
+                    <strong>2016</strong>
+                    <span>ESTABLISHED</span>
+                </div>
+
+                <div class="about-fact">
+                    <strong>Dubai</strong>
+                    <span>UNITED ARAB EMIRATES</span>
+                </div>
+
+                <div class="about-fact">
+                    <strong>Visual</strong>
+                    <span>STORYTELLING & PRODUCTION</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 03 / WHAT WE DO -->
+    <section class="page-section about-services">
+        <div class="container">
+
+            <div class="about-section-heading">
+
+                <p class="about-section-label">
+                    02 / WHAT WE DO
+                </p>
+
+                <h2>
+                    Creative production for
+                    <span>modern brands.</span>
+                </h2>
+
+                <p>
+                    Our services cover different visual communication needs.
+                    Every production is planned around its brief, location,
+                    schedule and agreed deliverables.
+                </p>
+
+            </div>
+
+
+            <div class="about-service-grid">
+
+                <!-- BRAND FILMS -->
+                <article class="about-service-card">
+
+                    <div class="about-service-image">
+                        <img
+                            src="~/images/brand-films.png"
+                            alt="Professional camera operator filming a corporate brand production"
+                            loading="lazy" />
+                    </div>
+
+                    <div class="about-service-body">
+
+                        <span class="about-service-index">
+                            01 / BRAND STORYTELLING
+                        </span>
+
+                        <h3>Brand Films</h3>
+
+                        <p>
+                            Company profiles, promotional films and brand stories
+                            that communicate what makes a business distinctive.
+                        </p>
+
+                        <a class="about-service-link" href="/services/brand-films">
+                            Explore Brand Films
+                            <span>↗</span>
+                        </a>
+
+                    </div>
+                </article>
+
+
+                <!-- EVENT VIDEOGRAPHY -->
+                <article class="about-service-card">
+
+                    <div class="about-service-image">
+                        <img
+                           src="~/images/event-videography.png"
+                            alt="Professional camera operator recording a corporate conference event"
+                            loading="lazy" />
+                    </div>
+
+                    <div class="about-service-body">
+
+                        <span class="about-service-index">
+                            02 / LIVE EXPERIENCES
+                        </span>
+
+                        <h3>Event Videography</h3>
+
+                        <p>
+                            Visual coverage of launches, corporate gatherings,
+                            conferences and special occasions.
+                        </p>
+
+                        <a class="about-service-link" href="/services/event-videography">
+                            Explore Event Coverage
+                            <span>↗</span>
+                        </a>
+
+                    </div>
+                </article>
+
+
+                <!-- SOCIAL MEDIA -->
+                <article class="about-service-card">
+
+                    <div class="about-service-image">
+                        <img
+                            src="~/images/social-media-reels.png"
+                            alt="Creator recording vertical social media video content in a studio"
+                            loading="lazy" />
+                    </div>
+
+                    <div class="about-service-body">
+
+                        <span class="about-service-index">
+                            03 / DIGITAL CONTENT
+                        </span>
+
+                        <h3>Social Media Reels</h3>
+
+                        <p>
+                            Short-form content and platform-ready edits developed
+                            around your communication goals.
+                        </p>
+
+                        <a class="about-service-link" href="/services/social-media-reels">
+                            Explore Social Content
+                            <span>↗</span>
+                        </a>
+
+                    </div>
+                </article>
+
+
+                <!-- REAL ESTATE -->
+                <article class="about-service-card">
+
+                    <div class="about-service-image">
+                        <img
+                            src="~/images/real-estate-films.png"
+                            alt="Luxury modern property interior with waterfront views"
+                            loading="lazy" />
+                    </div>
+
+                    <div class="about-service-body">
+
+                        <span class="about-service-index">
+                            04 / PROPERTY VISUALS
+                        </span>
+
+                        <h3>Real Estate Films</h3>
+
+                        <p>
+                            Property films that present architecture, interiors,
+                            details and the character of a space.
+                        </p>
+
+                        <a class="about-service-link" href="/services/real-estate-films">
+                            Explore Real Estate Films
+                            <span>↗</span>
+                        </a>
+
+                    </div>
+                </article>
+
+
+                <!-- PHOTOGRAPHY -->
+                <article class="about-service-card">
+
+                    <div class="about-service-image">
+                        <img
+                            src="~/images/photography.png"
+                            alt="Professional studio photographer creating commercial product photography"
+                            loading="lazy" />
+                    </div>
+
+                    <div class="about-service-body">
+
+                        <span class="about-service-index">
+                            05 / PHOTOGRAPHY
+                        </span>
+
+                        <h3>Professional Photography</h3>
+
+                        <p>
+                            Visual imagery for brands, events, campaigns
+                            and business communication.
+                        </p>
+
+                        <a class="about-service-link" href="/services/photography">
+                            Explore Photography
+                            <span>↗</span>
+                        </a>
+
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 04 / OUR APPROACH -->
+    <section class="page-section about-approach">
+        <div class="container">
+
+            <div class="about-approach-grid">
+
+                <div class="about-approach-heading">
+
+                    <p class="about-section-label">
+                        03 / OUR APPROACH
+                    </p>
+
+                    <h2>
+                        Every project begins
+                        <span>with understanding.</span>
+                    </h2>
+
+                </div>
+
+                <div class="about-approach-copy">
+
+                    <p>
+                        Before production begins, we aim to understand the story,
+                        the audience and the intended use of the final content.
+                        This helps shape a creative direction that is relevant
+                        to the brief rather than relying on a one-size-fits-all approach.
+                    </p>
+
+                    <p>
+                        Clear communication and realistic planning are important
+                        parts of the process. They help align expectations,
+                        production requirements and final deliverables from the beginning.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="about-approach-image">
+                <img
+                    src="~/images/about-main.png"
+                    alt="Professional film production studio with camera, lighting and production crew"
+                    loading="lazy" />
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- 05 / THE PROCESS -->
+    <section class="page-section about-process">
+        <div class="container">
+
+            <div class="about-section-heading">
+
+                <p class="about-section-label">
+                    04 / THE PROCESS
+                </p>
+
+                <h2>
+                    From first idea
+                    <span>to final delivery.</span>
+                </h2>
+
+            </div>
+
+
+            <div class="about-process-grid">
+
+                <article class="about-process-card">
+
+                    <span class="about-process-number">STEP 01</span>
+                    <span class="about-process-line"></span>
+
+                    <h3>Discover</h3>
+
+                    <p>
+                        We discuss your goals, audience, creative direction,
+                        location and project requirements.
+                    </p>
+
+                </article>
+
+
+                <article class="about-process-card">
+
+                    <span class="about-process-number">STEP 02</span>
+                    <span class="about-process-line"></span>
+
+                    <h3>Plan</h3>
+
+                    <p>
+                        We establish the production approach, schedule
+                        and agreed content deliverables.
+                    </p>
+
+                </article>
+
+
+                <article class="about-process-card">
+
+                    <span class="about-process-number">STEP 03</span>
+                    <span class="about-process-line"></span>
+
+                    <h3>Create</h3>
+
+                    <p>
+                        We bring the creative direction to life through
+                        production, filming and photography.
+                    </p>
+
+                </article>
+
+
+                <article class="about-process-card">
+
+                    <span class="about-process-number">STEP 04</span>
+                    <span class="about-process-line"></span>
+
+                    <h3>Deliver</h3>
+
+                    <p>
+                        We edit and prepare the final content in the agreed
+                        formats for its intended use.
+                    </p>
+
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 06 / FINAL CTA -->
+    <section class="page-cta about-final-cta">
+        <div class="container">
+
+            <p class="eyebrow">
+                HAVE A PROJECT IN MIND?
+            </p>
+
+            <h2>
+                Let's create something
+                <span>meaningful.</span>
+            </h2>
+
+            <p class="about-cta-description">
+                Tell us about your idea and let's discuss a creative
+                approach for your next production.
+            </p>
+
+            <a class="btn btn-primary" href="/contact">
+                Start a Conversation
+                <i class="bi bi-arrow-up-right"></i>
+            </a>
+
+        </div>
+    </section>
+
+</div>

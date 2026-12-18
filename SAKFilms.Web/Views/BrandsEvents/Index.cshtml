@@ -1,0 +1,352 @@
+
+@{
+    ViewData["Title"] = "Brands & Events | Event Film Production Dubai | SAK Films";
+    ViewData["Description"] = "Discover brand storytelling and event videography by SAK Films in Dubai, UAE. Explore event films, brand campaigns and visual production.";
+}
+
+<style>
+    /* BRAND PRODUCTION GALLERY */
+    .brand-production-gallery {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        margin-top: 40px;
+    }
+
+    .brand-production-card {
+        overflow: hidden;
+        border-radius: 12px;
+        background: #111;
+    }
+
+    .brand-production-card img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .brand-production-card:hover img {
+        transform: scale(1.04);
+    }
+
+    .brand-production-card-info {
+        padding: 20px;
+    }
+
+    .brand-production-card-info h3 {
+        margin: 8px 0;
+    }
+
+    /* BRAND VIDEO GALLERY */
+    .brand-video-gallery {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+        margin-top: 40px;
+    }
+
+    .brand-video-card {
+        overflow: hidden;
+        border-radius: 12px;
+        background: #111;
+    }
+
+    .brand-video-card .video-frame {
+        width: 100%;
+        overflow: hidden;
+        background: #000;
+    }
+
+    .brand-video-card video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: contain;
+        background: #000;
+    }
+
+    .brand-video-info {
+        padding: 20px;
+    }
+
+    .brand-video-info h3 {
+        margin: 8px 0;
+    }
+
+    /* RESPONSIVE */
+    @@media (max-width: 768px) {
+        .brand-production-gallery,
+        .brand-video-gallery {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+    }
+</style>
+
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">BRANDS · EVENTS · EXPERIENCES</p>
+        <h1>Every event has a <span>story.</span></h1>
+        <p>Real moments. Thoughtful storytelling. Cinematic visuals created to preserve experiences and communicate ideas.</p>
+        <a class="btn btn-primary" href="/contact">Discuss Your Project <i class="bi bi-arrow-up-right"></i></a>
+    </div>
+</section>
+
+<section class="page-section">
+    <div class="container content-grid">
+        <div>
+            <p class="eyebrow">01 / EVENT FILMS</p>
+            <h2>Moments in motion.</h2>
+        </div>
+        <div>
+            <p>An event is made up of people, atmosphere, details and moments that come together for a reason. A carefully produced event film helps preserve that experience and communicate it beyond the day itself.</p>
+            <p>SAK Films approaches event coverage by understanding the event format, venue, schedule and key moments. This preparation helps shape the coverage around what matters most to the organiser.</p>
+            <p>From corporate gatherings and brand launches to celebrations and special occasions, the production plan is tailored to the agreed brief and deliverables.</p>
+            <a class="btn btn-primary" href="/services/event-videography">Explore Event Videography</a>
+        </div>
+    </div>
+</section>
+
+<section class="page-section">
+    <div class="container">
+        <p class="eyebrow">02 / FEATURED EVENT FILM</p>
+        <h2 class="section-heading">A moment from the archive.</h2>
+        <p class="section-intro">Explore a featured event film from the SAK Films collection.</p>
+
+        <div class="video-gallery">
+            <article class="video-card video-card-featured">
+                <div class="video-frame">
+                    <video controls
+                           playsinline
+                           preload="auto"
+                           poster="@Url.Content("~/images/video-posters/bentley-event-poster.jpg")"
+                           aria-label="Bentley 100th Birthday Event film">
+
+                        <source src="@Url.Content("~/videos/bently.png.mp4")"
+                                type="video/mp4" />
+
+                        Your browser does not support HTML video.
+                    </video>
+                </div>
+
+                <div class="video-card-info">
+                    <p class="eyebrow">EVENT FILM · FEATURED PROJECT</p>
+                    <h3>Bentley 100th Birthday Event</h3>
+                    <p>
+                        Event videography capturing selected vehicles,
+                        atmosphere and guest experiences from the celebration.
+                    </p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="page-section">
+    <div class="container content-grid">
+        <div>
+            <p class="eyebrow">03 / BRAND STORYTELLING</p>
+            <h2>Make people feel your brand.</h2>
+        </div>
+        <div>
+            <p>A brand film can introduce a company, present a product, communicate a service or support a campaign. The creative direction should begin with a clear message and an understanding of the intended audience.</p>
+            <p>We aim to align the visual language with the identity and purpose of each project, creating content intended for websites, presentations and digital platforms.</p>
+            <a class="btn btn-primary" href="/services/brand-films">Explore Brand Films</a>
+        </div>
+    </div>
+</section>
+
+<!-- BRAND PRODUCTION PHOTOGRAPHY -->
+<section class="page-section">
+    <div class="container">
+        <p class="eyebrow">04 / BEHIND THE PRODUCTION</p>
+        <h2 class="section-heading">The craft behind every frame.</h2>
+        <p class="section-intro">
+            A closer look at the cameras, lighting, product setups and creative
+            production environments behind commercial brand films.
+        </p>
+
+        <div class="brand-production-gallery">
+
+            <article class="brand-production-card">
+                <img src="@Url.Content("~/images/brand-shoot-1.jpg")"
+                     alt="Professional cinema camera setup prepared for a commercial brand shoot"
+                     loading="lazy" />
+                <div class="brand-production-card-info">
+                    <p class="eyebrow">01 / CAMERA SETUP</p>
+                    <h3>Commercial Camera Production</h3>
+                </div>
+            </article>
+
+            <article class="brand-production-card">
+                <img src="@Url.Content("~/images/brand-shoot-2.jpg")"
+                     alt="Professional studio lighting equipment arranged for a product shoot"
+                     loading="lazy" />
+                <div class="brand-production-card-info">
+                    <p class="eyebrow">02 / LIGHTING</p>
+                    <h3>Studio Lighting Setup</h3>
+                </div>
+            </article>
+
+            <article class="brand-production-card">
+                <img src="@Url.Content("~/images/brand-shoot-3.jpg")"
+                     alt="Premium product photography arrangement on a commercial filming set"
+                     loading="lazy" />
+                <div class="brand-production-card-info">
+                    <p class="eyebrow">03 / PRODUCT FILMING</p>
+                    <h3>Product Commercial Shoot</h3>
+                </div>
+            </article>
+
+            <article class="brand-production-card">
+                <img src="@Url.Content("~/images/brand-shoot-4.jpg")"
+                     alt="Professional video production equipment and camera rig on a brand filming set"
+                     loading="lazy" />
+                <div class="brand-production-card-info">
+                    <p class="eyebrow">04 / PRODUCTION</p>
+                    <h3>On-Set Production Equipment</h3>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- ADDITIONAL BRAND VIDEOS -->
+<section class="page-section">
+    <div class="container">
+        <p class="eyebrow">05 / BRAND FILM COLLECTION</p>
+        <h2 class="section-heading">Brands brought to life.</h2>
+        <p class="section-intro">
+            Explore commercial visuals, product films and creative brand
+            productions from the SAK Films collection.
+        </p>
+
+        <div class="brand-video-gallery">
+
+            <!-- BRAND VIDEO 1 -->
+            <article class="brand-video-card">
+                <div class="video-frame">
+                    <video controls playsinline preload="auto"
+                           aria-label="Brand film one">
+                        <source src="@Url.Content("~/videos/brand1.mp4")"
+                                type="video/mp4" />
+                        Your browser does not support HTML video.
+                    </video>
+                </div>
+                <div class="brand-video-info">
+                    <p class="eyebrow">RESTAURANT FILM</p>
+                    <h3>Al Nawab Restaurant</h3>
+                    <p>Capturing the flavours, ambience and dining experience of Al Nawab Restaurant through cinematic visuals.</p>
+                </div>
+            </article>
+
+            <!-- BRAND VIDEO 2 -->
+            <article class="brand-video-card">
+                <div class="video-frame">
+                    <video controls playsinline preload="auto"
+                           aria-label="Brand film two">
+                        <source src="@Url.Content("~/videos/brand2.mp4")"
+                                type="video/mp4" />
+                        Your browser does not support HTML video.
+                    </video>
+                </div>
+                <div class="brand-video-info">
+                    <p class="eyebrow">EVENT FILM</p>
+                    <h3>Dubai Harbour Cruise Terminal</h3>
+                    <p>Capturing the atmosphere, architecture and waterfront experience of Dubai Harbour Cruise Terminal through cinematic visuals.</p>
+                </div>
+            </article>
+
+            <!-- BRAND VIDEO 3 -->
+            <article class="brand-video-card">
+                <div class="video-frame">
+                    <video controls playsinline preload="auto"
+                           aria-label="Brand film three">
+                        <source src="@Url.Content("~/videos/brand3.mp4")"
+                                type="video/mp4" />
+                        Your browser does not support HTML video.
+                    </video>
+                </div>
+                <div class="brand-video-info">
+                    <p class="eyebrow">CORPORATE FILM</p>
+                    <h3>Dubai Police</h3>
+                    <p>Showcasing Dubai Police through cinematic visuals, highlighting its professional presence, public service and commitment to community safety.</p>
+                </div>
+            </article>
+
+            <!-- BRAND VIDEO 4 -->
+            <article class="brand-video-card">
+                <div class="video-frame">
+                    <video controls playsinline preload="auto"
+                           aria-label="Brand film four">
+                        <source src="@Url.Content("~/videos/brand4.mp4")"
+                                type="video/mp4" />
+                        Your browser does not support HTML video.
+                    </video>
+                </div>
+                <div class="brand-video-info">
+                    <p class="eyebrow">RESTAURANT FILM</p>
+                    <h3>Sand Restaurant</h3>
+                    <p>Showcasing the restaurant's food, ambience and dining experience through cinematic visuals.</p>
+                </div>
+            </article>
+
+            <!-- BRAND VIDEO 5 -->
+            <article class="brand-video-card">
+                <div class="video-frame">
+                    <video controls playsinline preload="auto"
+                           aria-label="Brand film five">
+                        <source src="@Url.Content("~/videos/brand5.mp4")"
+                                type="video/mp4" />
+                        Your browser does not support HTML video.
+                    </video>
+                </div>
+                <div class="brand-video-info">
+                    <p class="eyebrow">AUTOMOTIVE EVENT FILM</p>
+                    <h3>Ferrari Owners' Club UAE</h3>
+                    <p>Capturing the passion, elegance and community of Ferrari owners through cinematic visuals, showcasing an exclusive gathering of automotive enthusiasts.</p>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<section class="page-section">
+    <div class="container">
+        <p class="eyebrow">06 / PRODUCTION POSSIBILITIES</p>
+        <h2 class="section-heading">Content shaped around the occasion.</h2>
+
+        <div class="service-grid">
+            <article class="service-card">
+                <p class="eyebrow">01</p>
+                <h3>Event Highlights</h3>
+                <p>A concise recap film bringing together selected moments, atmosphere and key details from an event.</p>
+            </article>
+
+            <article class="service-card">
+                <p class="eyebrow">02</p>
+                <h3>Brand Campaigns</h3>
+                <p>Visual content planned around a campaign message, brand identity and intended audience.</p>
+            </article>
+
+            <article class="service-card">
+                <p class="eyebrow">03</p>
+                <h3>Social Media Edits</h3>
+                <p>Short-form video edits prepared in agreed formats for social channels and digital communication.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="page-cta">
+    <div class="container">
+        <p class="eyebrow">HAVE AN EVENT OR CAMPAIGN?</p>
+        <h2>Let's tell its story.</h2>
+        <p>Share your event details, creative idea and preferred deliverables with our team.</p>
+        <a class="btn btn-primary" href="/contact">Discuss Your Project <i class="bi bi-arrow-up-right"></i></a>
+    </div>
+</section>

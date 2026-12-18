@@ -1,0 +1,50 @@
+@{
+    ViewData["Title"] = "Showreel | SAK Films Dubai";
+    ViewData["Description"] = "Watch the SAK Films showreel and explore cinematic brand, event and creative production visuals.";
+}
+
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">THE SAK FILMS SHOWREEL</p>
+        <h1>Stories that move <span>the world.</span></h1>
+        <p>A featured event film from the SAK Films video archive.</p>
+    </div>
+</section>
+
+<section class="page-section">
+    <div class="container">
+        <div class="showreel-heading">
+            <p class="eyebrow">FEATURED FILM</p>
+            <h2 class="section-heading">The world of SAK Films.</h2>
+        </div>
+
+        <div class="main-video-frame">
+
+            <video controls
+                   playsinline
+                   preload="auto"
+                   poster="@Url.Content("~/images/video-posters/bentley-event-poster.jpg")"
+                   aria-label="SAK Films featured event showreel">
+
+                <source src="@Url.Content("~/videos/showreel1.png.mp4")"
+                        type="video/mp4" />
+
+                Your browser does not support HTML video.
+
+            </video>
+
+        </div>
+
+        <p class="video-caption">
+            Bentley 100th Birthday Event — event videography by SAK Films.
+        </p>
+    </div>
+</section>
+
+<section class="page-cta">
+    <div class="container">
+        <p class="eyebrow">HAVE A STORY TO TELL?</p>
+        <h2>Let's create something unforgettable.</h2>
+        <a class="btn btn-primary" href="/contact">Start a Project</a>
+    </div>
+</section>
